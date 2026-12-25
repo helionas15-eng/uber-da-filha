@@ -1,0 +1,3563 @@
+<!-- Uber da Filha - index.html - v2.38.0-cloud -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Uber da Filha">
+  <title>Uber da Filha - Controle de Corridas</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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">
+  <link rel="apple-touch-icon" sizes="192x192" href="data:image/png;base64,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">
+  <style>
+/* Uber da Filha - styles.css - v2.38.0-cloud */
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --card-light: #334155;
+  --primary: #10b981;
+  --primary-hover: #059669;
+  --secondary: #3b82f6;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --border: #334155;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+body { background-color: var(--bg); color: var(--text); padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px)); min-height: 100vh; }
+
+.hidden { display: none !important; }
+.mb-0 { margin-bottom: 0 !important; }
+.mb-6 { margin-bottom: 6px !important; }
+.mb-10 { margin-bottom: 10px !important; }
+.mb-12 { margin-bottom: 12px !important; }
+.mb-14 { margin-bottom: 14px !important; }
+.mt-8 { margin-top: 8px !important; }
+.mt-10 { margin-top: 10px !important; }
+.mt-12 { margin-top: 12px !important; }
+.mt-14 { margin-top: 14px !important; }
+.flex-row { display: flex; }
+.gap-8 { gap: 8px; }
+.gap-10 { gap: 10px; }
+.accent-green { color: #6ee7b7; }
+
+header { background-color: var(--card); padding: 14px 16px; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+.header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+h1 { font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.header-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+.btn-header { background: var(--card-light); border: 1px solid var(--border); color: var(--text); padding: 6px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+.btn-header-report { background: rgba(16, 185, 129, 0.2); border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; }
+.btn-header-backup { background: rgba(245, 158, 11, 0.2); border-color: rgba(245, 158, 11, 0.45); color: #fcd34d; }
+.btn-header-shortcut { background: rgba(59, 130, 246, 0.2); border-color: rgba(59, 130, 246, 0.45); color: #93c5fd; }
+.btn-header-exit { background: rgba(239, 68, 68, 0.18); border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; }
+
+.date-nav { display: flex; align-items: center; justify-content: space-between; background: var(--bg); padding: 6px 10px; border-radius: 10px; border: 1px solid var(--border); }
+.date-nav button { background: var(--card-light); color: var(--text); border: none; border-radius: 8px; width: 34px; height: 34px; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.date-nav input[type="date"] { background: transparent; border: none; color: var(--text); font-size: 0.95rem; font-weight: 600; text-align: center; color-scheme: dark; }
+
+.container { max-width: 600px; margin: 0 auto; padding: 16px 16px calc(108px + env(safe-area-inset-bottom, 0px)); }
+.summary-card { background: linear-gradient(135deg, #065f46, #047857); border-radius: 16px; padding: 18px; margin-bottom: 16px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); }
+.summary-origin-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+.summary-origin-label { font-size: 0.78rem; font-weight: 700; color: #a7f3d0; text-transform: uppercase; letter-spacing: 0.4px; }
+.summary-origin-select { background: rgba(0, 0, 0, 0.32); color: #fff; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 8px; padding: 6px 10px; font-size: 0.86rem; font-weight: 700; min-width: 160px; }
+.summary-row { display: flex; justify-content: space-between; align-items: center; }
+.summary-label { font-size: 0.85rem; color: #a7f3d0; text-transform: uppercase; letter-spacing: 0.5px; }
+.summary-total { font-size: 2rem; font-weight: 800; color: #fff; margin-top: 4px; }
+.summary-count { background: rgba(0, 0, 0, 0.25); padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
+
+.balance-breakdown { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.18); display: flex; flex-direction: column; gap: 6px; font-size: 0.86rem; }
+.breakdown-line { display: flex; justify-content: space-between; align-items: center; color: #ecfdf5; }
+.btn-inline-edit { background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.32); color: #fff; border-radius: 6px; padding: 2px 7px; font-size: 0.76rem; cursor: pointer; margin-left: 6px; font-weight: 700; }
+
+.badge-status { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; }
+.badge-debt { background: rgba(239, 68, 68, 0.28); color: #fecaca; border: 1px solid rgba(252, 165, 165, 0.4); }
+.badge-credit { background: rgba(59, 130, 246, 0.3); color: #bfdbfe; border: 1px solid rgba(147, 197, 253, 0.4); }
+.badge-closed { background: rgba(0, 0, 0, 0.3); color: #a7f3d0; }
+
+.summary-actions { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+.summary-btn-full { flex: 1 1 100%; }
+.summary-btn-reconcile { background: rgba(15, 23, 42, 0.35); border-color: rgba(255, 255, 255, 0.28); color: #ecfdf5; font-size: 0.86rem; padding: 9px 12px; }
+
+.btn { border: none; border-radius: 10px; padding: 12px 16px; font-size: 0.95rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: opacity 0.2s, transform 0.1s; width: 100%; }
+.btn:active { transform: scale(0.98); }
+.btn-primary { background-color: var(--primary); color: #022c22; }
+.btn-whatsapp { background-color: #25d366; color: #052e16; padding: 11px 14px; font-size: 0.92rem; }
+.btn-gps { background-color: var(--secondary); color: #fff; margin-bottom: 10px; }
+.btn-outline { background-color: transparent; border: 1px solid var(--border); color: var(--text); }
+.link-btn { text-decoration: none; }
+.btn-geocode { border-color: rgba(59, 130, 246, 0.55); color: #93c5fd; background: rgba(59, 130, 246, 0.12); padding: 10px 12px; font-size: 0.88rem; }
+.btn-cancel-ghost { border-color: transparent; color: #94a3b8; }
+.btn-danger-outline { border-color: #ef4444; color: #fca5a5; }
+.btn-warning-outline { border-color: rgba(245, 158, 11, 0.5); color: #fcd34d; }
+
+.btn-back-top { background: var(--card-light); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 10px; font-size: 0.88rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.btn-danger-sm { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); padding: 6px 10px; border-radius: 8px; font-size: 0.8rem; cursor: pointer; }
+.btn-use-sm { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); padding: 6px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+.btn-edit-sm { background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.45); padding: 6px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+
+.tabs { display: flex; background: var(--card); border-radius: 12px; padding: 4px; margin-bottom: 16px; border: 1px solid var(--border); }
+.tab { flex: 1; padding: 10px; text-align: center; border-radius: 8px; font-size: 0.9rem; font-weight: 600; color: var(--text-muted); background: transparent; border: none; cursor: pointer; }
+.tab.active { background: var(--card-light); color: var(--text); }
+
+.ride-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+.ride-card-credit { border-color: rgba(59, 130, 246, 0.45); }
+.ride-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+.ride-name { font-size: 1.05rem; font-weight: 700; color: #fff; }
+.ride-origin { font-size: 0.78rem; color: #93c5fd; margin-top: 3px; }
+.ride-price { font-size: 1.1rem; font-weight: 800; color: var(--primary); }
+.ride-address { font-size: 0.9rem; color: #cbd5e1; margin-bottom: 6px; line-height: 1.4; }
+.ride-coords-badge { font-size: 0.78rem; color: #93c5fd; margin-bottom: 6px; }
+.ride-credit-badge { background: rgba(59, 130, 246, 0.22); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.45); font-size: 0.72rem; padding: 2px 7px; border-radius: 6px; vertical-align: middle; }
+
+.ride-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--text-muted); margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.06); flex-wrap: wrap; gap: 8px; }
+.ride-meta-actions { display: flex; gap: 6px; }
+.ride-meta a { color: #60a5fa; text-decoration: none; }
+
+.nav-pill-maps { background: rgba(59, 130, 246, 0.22); color: #93c5fd !important; border: 1px solid rgba(59, 130, 246, 0.45); padding: 6px 10px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+.nav-pill-waze { background: rgba(56, 189, 248, 0.2); color: #7dd3fc !important; border: 1px solid rgba(56, 189, 248, 0.45); padding: 6px 10px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+
+.empty-state { text-align: center; padding: 40px 20px; color: var(--text-muted); background: var(--card); border-radius: 14px; border: 1px dashed var(--border); }
+.empty-icon { font-size: 2rem; margin-bottom: 8px; }
+.empty-sub { font-size: 0.85rem; margin-top: 6px; }
+.search-box { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 0.95rem; margin-bottom: 12px; }
+
+.modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); z-index: 50; align-items: flex-end; justify-content: center; }
+.modal-backdrop.open { display: flex; }
+.modal { background: var(--card); width: 100%; max-width: 600px; border-radius: 20px 20px 0 0; padding: 20px; max-height: 94vh; overflow-y: auto; border-top: 1px solid var(--border); }
+.modal-center { align-items: center; padding: 16px; }
+.modal-center .modal { border-radius: 20px; border: 1px solid var(--border); }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 10px; }
+.modal-title { font-size: 1.15rem; font-weight: 700; }
+.modal-copy { font-size: 0.9rem; color: #cbd5e1; line-height: 1.45; margin-bottom: 14px; }
+.modal-actions-stack { display: flex; flex-direction: column; gap: 10px; }
+
+.flag-box { border-radius: 10px; padding: 10px 12px; margin-bottom: 13px; }
+.flag-credit { background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.35); }
+.flag-spot { background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); }
+.flag-label { display: flex; align-items: flex-start; gap: 8px; margin: 0; cursor: pointer; color: #e2e8f0; font-size: 0.86rem; line-height: 1.35; }
+.flag-label input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--secondary); }
+.flag-spot .flag-label input[type="checkbox"] { accent-color: var(--primary); }
+
+.form-group { margin-bottom: 13px; position: relative; }
+.address-row { display: grid; grid-template-columns: 1fr 105px; gap: 8px; margin-bottom: 13px; }
+.address-row .form-group { margin-bottom: 0; }
+label { display: block; font-size: 0.83rem; color: var(--text-muted); margin-bottom: 5px; font-weight: 600; }
+
+input[type="text"], input[type="number"], input[type="tel"], textarea, .select-field, .date-field {
+  width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.98rem;
+}
+.select-card, .date-field { background: var(--card); color-scheme: dark; }
+.money-input { font-weight: 700; color: #6ee7b7 !important; letter-spacing: 0.4px; }
+input:focus, textarea:focus, select:focus { outline: 2px solid var(--primary); border-color: transparent; }
+
+.coords-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; flex-wrap: wrap; }
+.maps-pin-link { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); padding: 4px 9px; border-radius: 7px; font-size: 0.78rem; font-weight: 700; text-decoration: none; }
+.coords-input { color: #cbd5e1 !important; font-size: 0.85rem !important; }
+
+.gps-status { font-size: 0.81rem; color: #93c5fd; margin-bottom: 8px; background: rgba(59, 130, 246, 0.12); padding: 8px 10px; border-radius: 8px; display: none; line-height: 1.4; }
+.gps-raw-box { font-size: 0.77rem; color: #cbd5e1; background: rgba(15, 23, 42, 0.7); border: 1px solid var(--border); padding: 7px 10px; border-radius: 8px; margin-bottom: 12px; display: none; line-height: 1.4; }
+
+.bairro-dropdown-wrap { margin-top: -6px; margin-bottom: 13px; position: relative; }
+.bairro-dropdown-btn { width: 100%; background: rgba(59, 130, 246, 0.14); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.4); border-radius: 10px; padding: 9px 12px; font-size: 0.85rem; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; text-align: left; }
+.bairro-dropdown-menu { display: none; background: var(--bg); border: 1px solid rgba(59, 130, 246, 0.45); border-radius: 10px; margin-top: 5px; max-height: 240px; overflow-y: auto; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45); }
+.bairro-dropdown-menu.open { display: block; }
+.bairro-quick-add { display: flex; gap: 8px; padding: 10px; border-bottom: 1px solid var(--border); background: var(--card); position: sticky; top: 0; z-index: 2; }
+.bairro-quick-add input { flex: 1; padding: 8px 10px; font-size: 0.88rem; }
+.bairro-dropdown-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); cursor: pointer; font-size: 0.9rem; color: var(--text); }
+.bairro-dropdown-item:last-child { border-bottom: none; }
+.bairro-dropdown-item:hover { background: rgba(59, 130, 246, 0.15); }
+.bairro-dropdown-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
+
+.suggestions-list { background: var(--card-light); border-radius: 10px; margin-top: 4px; overflow: hidden; border: 1px solid var(--border); display: none; }
+.suggestion-item { padding: 10px 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.suggestion-item:last-child { border-bottom: none; }
+.suggestion-item:hover { background: rgba(16, 185, 129, 0.15); }
+
+.cash-box-panel { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+.cash-line { display: flex; justify-content: space-between; font-size: 0.92rem; margin-bottom: 8px; }
+.cash-line.total { border-top: 1px solid var(--border); padding-top: 8px; margin-top: 8px; font-size: 1.05rem; font-weight: 800; }
+.helper-label { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px; }
+.helper-caption { font-size: 0.8rem; color: var(--text-muted); margin-top: -4px; margin-bottom: 4px; }
+.report-textarea { font-size: 0.88rem; line-height: 1.45; margin-bottom: 12px; }
+
+.reconcile-heading { font-weight: 700; font-size: 0.95rem; margin-bottom: 10px; color: #6ee7b7; }
+.diag-title { font-weight: 700; margin-bottom: 6px; color: #93c5fd; }
+.diag-body { font-size: 0.86rem; color: #e2e8f0; line-height: 1.45; }
+
+.result-banner { padding: 10px 12px; border-radius: 10px; font-size: 0.9rem; font-weight: 700; margin-top: 10px; text-align: center; }
+.result-debt { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+.result-credit { background: rgba(59, 130, 246, 0.18); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.4); }
+.result-zero { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+
+.quick-pay-btns { display: flex; gap: 8px; margin-top: 8px; }
+.quick-pay-btns button { flex: 1; padding: 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--card-light); color: var(--text); font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+
+.fab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(15, 23, 42, 0.96);
+  backdrop-filter: blur(10px);
+  padding: 10px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: center;
+  z-index: 20;
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35);
+}
+.fab-inner { width: 100%; max-width: 600px; }
+.fab-bar .btn { min-height: 50px; padding: 13px 16px; line-height: 1.25; }
+
+.toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #10b981; color: #022c22; border: 1px solid #6ee7b7; font-weight: 800; padding: 10px 18px; border-radius: 20px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45); z-index: 120; display: none; font-size: 0.88rem; max-width: 92vw; text-align: center; line-height: 1.3; }
+
+.standby-screen { display: none; position: fixed; inset: 0; background: var(--bg); z-index: 90; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; }
+.standby-screen.open { display: flex; }
+.standby-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 28px 22px; max-width: 420px; width: 100%; }
+.standby-emoji { font-size: 2.6rem; margin-bottom: 10px; }
+.standby-title { font-size: 1.25rem; margin-bottom: 8px; }
+.standby-copy { font-size: 0.9rem; color: var(--text-muted); line-height: 1.45; margin-bottom: 18px; }
+.standby-box { background: var(--bg); padding: 12px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 18px; }
+.standby-label { font-size: 0.8rem; color: var(--text-muted); }
+.standby-total { font-size: 1.35rem; font-weight: 800; color: var(--primary); margin-top: 4px; }
+
+.install-note { font-size: 0.8rem; color: #93c5fd; margin-bottom: 10px; line-height: 1.4; }
+.install-tip { font-size: 0.82rem; color: #93c5fd; margin-bottom: 14px; }
+.step-list { text-align: left; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin: 12px 0; font-size: 0.9rem; line-height: 1.55; color: #e2e8f0; }
+.step-list li { margin-left: 18px; margin-bottom: 8px; }
+.step-list li:last-child { margin-bottom: 0; }
+
+.session-closed-screen { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; background: #0f172a; color: #f8fafc; }
+.session-closed-emoji { font-size: 3rem; margin-bottom: 12px; }
+.session-closed-title { margin-bottom: 8px; }
+.session-closed-copy { color: #94a3b8; max-width: 360px; line-height: 1.5; margin-bottom: 20px; }
+.session-reopen-btn { background: #10b981; color: #022c22; border: none; border-radius: 10px; padding: 12px 20px; font-weight: 700; font-size: 0.95rem; cursor: pointer; }
+
+.version-badge {
+  display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.3px;
+  background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.45); color: #6ee7b7; vertical-align: middle;
+}
+
+.btn-header-icon { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.42); color: #a7f3d0; }
+.file-input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px dashed var(--border); background: var(--bg); color: var(--text); font-size: 0.9rem; }
+.icon-preview-wrap { display: flex; align-items: center; gap: 14px; background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+.icon-preview-canvas { width: 112px; height: 112px; border-radius: 24px; border: 1px solid var(--border); flex-shrink: 0; background: #0f172a; }
+.icon-preview-meta { flex: 1; min-width: 0; }
+
+.summary-btn-half { flex: 1 1 calc(50% - 4px); min-width: 140px; }
+.btn-payment { background-color: #3b82f6; color: #eff6ff; padding: 11px 14px; font-size: 0.92rem; }
+.ride-card-payment { border-color: rgba(59, 130, 246, 0.5); background: linear-gradient(135deg, rgba(30, 58, 138, 0.28), rgba(30, 41, 59, 0.95)); }
+.payment-price { color: #60a5fa !important; }
+.payment-badge { background: rgba(59, 130, 246, 0.22); color: #bfdbfe; border: 1px solid rgba(59, 130, 246, 0.45); font-size: 0.72rem; padding: 2px 7px; border-radius: 6px; vertical-align: middle; }
+.mini-payment-row { display: flex; justify-content: space-between; align-items: center; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; margin-bottom: 8px; font-size: 0.86rem; gap: 8px; }
+
+.flag-courtesy { background: rgba(168, 85, 247, 0.14); border: 1px solid rgba(192, 132, 252, 0.45); }
+.flag-courtesy .flag-label input[type="checkbox"] { accent-color: #a855f7; }
+.ride-card-courtesy { border-color: rgba(192, 132, 252, 0.5); background: linear-gradient(135deg, rgba(88, 28, 135, 0.22), rgba(30, 41, 59, 0.95)); }
+.ride-courtesy-badge { background: rgba(168, 85, 247, 0.22); color: #e9d5ff; border: 1px solid rgba(192, 132, 252, 0.45); font-size: 0.72rem; padding: 2px 7px; border-radius: 6px; vertical-align: middle; }
+.courtesy-price { color: #d8b4fe !important; }
+
+.report-receivable-box { margin-top: 12px; padding: 14px 16px; border-radius: 14px; background: rgba(16, 185, 129, 0.14); border: 2px solid #10b981; }
+.report-receivable-label { font-size: 13px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #a7f3d0; }
+.report-receivable-value { font-size: 28px; font-weight: 900; line-height: 1.15; color: #ffffff; margin-top: 4px; }
+.report-receivable-sub { font-size: 13px; color: #d1fae5; margin-top: 4px; }
+
+/* v2.38.0-cloud - Cores e estilos distintos para Em Haver (crédito dela) vs A Receber (devedor) */
+.total-credit {
+  color: #7dd3fc !important;
+  font-style: italic;
+  font-weight: 900;
+  text-shadow: 0 1px 10px rgba(125, 211, 252, 0.35);
+}
+.total-debt {
+  color: #fde68a !important;
+  font-style: normal;
+  font-weight: 900;
+  text-shadow: 0 1px 10px rgba(253, 230, 138, 0.35);
+}
+.total-zero {
+  color: #ffffff !important;
+  font-style: normal;
+  font-weight: 800;
+}
+.report-receivable-credit {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: #38bdf8;
+}
+.report-receivable-credit .report-receivable-label {
+  color: #bae6fd;
+}
+.report-receivable-credit .report-receivable-value {
+  color: #7dd3fc;
+  font-style: italic;
+}
+.report-receivable-debt {
+  background: rgba(251, 191, 36, 0.16);
+  border-color: #fbbf24;
+}
+.report-receivable-debt .report-receivable-label {
+  color: #fef08a;
+}
+.report-receivable-debt .report-receivable-value {
+  color: #fde68a;
+  font-style: normal;
+}
+
+/* v2.38.0-cloud - Débito / Despesa sem endereço */
+.flag-debit { background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.4); }
+.flag-debit .flag-label input[type="checkbox"] { accent-color: #ef4444; }
+.ride-card-debit { border-color: rgba(239, 68, 68, 0.45); }
+.ride-debit-badge { background: rgba(239, 68, 68, 0.22); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); font-size: 0.72rem; padding: 2px 7px; border-radius: 6px; vertical-align: middle; }
+.debit-price { color: #f87171 !important; }
+
+/* v2.38.0-cloud - Botão único Lançamentos com dropdown de quadradinho (checkbox) */
+.launch-dropdown-wrap { position: relative; }
+.launch-dropdown-btn { width: 100%; }
+.launch-dropdown-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 40;
+  background: #0f172a;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.launch-dropdown-menu.hidden { display: none; }
+.launch-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 10px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: rgba(30, 41, 59, 0.85);
+  color: #f8fafc;
+  cursor: pointer;
+}
+.launch-item-reimb { border-color: rgba(245, 158, 11, 0.45); }
+.launch-item-pay { border-color: rgba(16, 185, 129, 0.45); }
+.launch-check-box {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  border-radius: 5px;
+  border: 2px solid #94a3b8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 900;
+  color: #0f172a;
+  background: transparent;
+}
+.launch-item-reimb.is-selected .launch-check-box {
+  background: #f59e0b;
+  border-color: #f59e0b;
+}
+.launch-item-pay.is-selected .launch-check-box {
+  background: #10b981;
+  border-color: #10b981;
+}
+.launch-dropdown-item.is-selected .launch-check-box::after { content: "✓"; }
+.launch-item-text { display: flex; flex-direction: column; line-height: 1.25; }
+.launch-item-text strong { font-size: 0.9rem; }
+.launch-item-text small { font-size: 0.74rem; color: #cbd5e1; margin-top: 2px; }
+.ride-card-reimb { border-color: rgba(245, 158, 11, 0.55); }
+.reimb-badge { background: rgba(245, 158, 11, 0.22); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.45); font-size: 0.72rem; padding: 2px 7px; border-radius: 6px; vertical-align: middle; }
+.reimb-price { color: #fbbf24 !important; }
+
+
+</style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <header>
+    <div class="header-top">
+      <div style="display:flex;flex-direction:column;gap:2px;">
+        <h1>🚗 Uber da Filha <span class="version-badge" id="appVersionBadge">v2.38.0-cloud</span></h1>
+        <div id="runtimePathInfo" style="font-size:0.68rem;color:#94a3b8;word-break:break-all;max-width:340px;">📍 Origem: carregando...</div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn-header" id="btnToday">Hoje</button>
+        <button type="button" class="btn-header btn-header-report" id="btnOpenReports" title="Relatórios por período e agrupamento">📊 Relatórios</button>
+        <button type="button" class="btn-header btn-header-backup" id="btnOpenBackup" title="Exportar ou restaurar backup JSON">💾 Backup</button>
+        <button type="button" class="btn-header btn-header-icon" id="btnOpenIconStudio" title="Gerar ícone do app a partir de foto">🖼️ Ícone</button>
+        <button type="button" class="btn-header btn-header-shortcut" id="btnOpenShortcut" title="Criar ícone na tela inicial">📲 Atalho</button>
+        <button type="button" class="btn-header btn-header-exit" id="btnOpenExit" title="Sair ou Minimizar">🚪 Sair</button>
+      </div>
+    </div>
+    <div class="date-nav">
+      <button type="button" id="btnPrevDay" title="Dia anterior">◀</button>
+      <input type="date" id="selectedDate">
+      <button type="button" id="btnNextDay" title="Próximo dia">▶</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="summary-card">
+      <div class="summary-origin-bar">
+        <span class="summary-origin-label">🏷️ Caixa da Origem:</span>
+        <select id="homeOriginSelect" class="summary-origin-select">
+          <option value="Letícia">Letícia</option>
+        </select>
+      </div>
+      <div class="summary-row">
+        <div>
+          <div class="summary-label" id="mainSummaryLabel">Total a Receber Hoje</div>
+          <div class="summary-total" id="dayNetTotal">R$ 0,00</div>
+        </div>
+        <div class="summary-count" id="dayCount">0 corridas</div>
+      </div>
+
+      <div class="balance-breakdown" id="balanceBreakdown"></div>
+
+      <div class="summary-actions">
+        <div class="launch-dropdown-wrap summary-btn-half" id="launchDropdownWrap">
+          <button type="button" class="btn btn-payment launch-dropdown-btn" id="btnOpenPayment" aria-haspopup="true" aria-expanded="false">
+            💼 Financeiro ▾
+          </button>
+          <div class="launch-dropdown-menu hidden" id="launchDropdownMenu" role="menu">
+            <button type="button" class="launch-dropdown-item launch-item-reimb" data-launch-type="reimbursement" role="menuitem">
+              <span class="launch-check-box" aria-hidden="true"></span>
+              <span class="launch-item-text">
+                <strong>💸 Reembolso / Despesa</strong>
+                <small>Soma no que ela te deve (ex: ração)</small>
+              </span>
+            </button>
+            <button type="button" class="launch-dropdown-item launch-item-pay" data-launch-type="payment" role="menuitem">
+              <span class="launch-check-box" aria-hidden="true"></span>
+              <span class="launch-item-text">
+                <strong>💵 Pagamento recebido</strong>
+                <small>Abate do que ela te deve (Pix, dinheiro)</small>
+              </span>
+            </button>
+          </div>
+        </div>
+        <button type="button" class="btn btn-whatsapp summary-btn-half" id="btnCloseCash">
+          💰 Fechar Caixa
+        </button>
+        <button type="button" class="btn btn-outline summary-btn-half" id="btnOpenOpeningBalance">
+          🔓 Abertura de Caixa
+        </button>
+        <button type="button" class="btn btn-outline summary-btn-half" id="btnOpenReconcile">
+          ⚖️ Reorganizar / Conferir Saldo
+        </button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab active" id="tabDay">Corridas do Dia</button>
+      <button type="button" class="tab" id="tabSaved">Destinos Salvos (<span id="savedCount">0</span>)</button>
+    </div>
+
+    <div id="viewDay">
+      <div id="ridesList"></div>
+    </div>
+
+    <div id="viewSaved" class="hidden">
+      <input type="text" id="searchSaved" class="search-box" placeholder="🔍 Pesquisar por nome, rua ou bairro..." inputmode="text">
+      <div id="savedList"></div>
+    </div>
+  </div>
+
+  <div class="fab-bar">
+    <div class="fab-inner">
+      <button type="button" class="btn btn-primary" id="btnOpenModal">
+        ➕ Registrar Nova Corrida
+      </button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="rideModal">
+    <div class="modal">
+      <div class="modal-header">
+        <button type="button" class="btn-back-top" id="btnBackFromRide">⬅️ Voltar ao Início</button>
+        <div class="modal-title">Nova Corrida</div>
+      </div>
+
+      <button type="button" class="btn btn-gps" id="btnGetGps">📍 Pegar Localização Atual (GPS)</button>
+      <div class="gps-status" id="gpsStatus"></div>
+      <div class="gps-raw-box" id="gpsRawBox"></div>
+
+      <form id="rideForm">
+        <div class="form-group">
+          <label for="rideTypeSelect">Tipo de Corrida *</label>
+          <select id="rideTypeSelect" class="select-field">
+            <option value="normal">🚗 Corrida normal (cobrada — soma no caixa)</option>
+            <option value="courtesy">🤝 Cortesia / Carona (Grátis — R$ 0,00)</option>
+            <option value="spot">📍 Ponto / Corrida Particular (só local/GPS)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="rideOriginSelect">Origem / Conta / Quem Solicitou * (para agrupar nos relatórios)</label>
+          <select id="rideOriginSelect" class="select-field">
+            <option value="Letícia">Letícia</option>
+            <option value="__NEW__">+ Nova pessoa / origem...</option>
+          </select>
+          <div id="newOriginRow" class="hidden mt-8">
+            <input type="text" id="rideOrigin" value="Letícia" placeholder="Digite o nome da nova pessoa ou origem (ex: Particular)..." autocomplete="off" inputmode="text">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="personName">Cliente / Destino da Corrida *</label>
+          <div style="position:relative;display:flex;align-items:center;">
+            <input type="text" id="personName" list="clientDatalist" placeholder="Digite ou clique na seta ▾" autocomplete="off" style="padding-right:38px;" required inputmode="text">
+            <button type="button" id="btnClientArrow" title="Abrir lista de clientes salvos" style="position:absolute;right:4px;background:rgba(59,130,246,0.22);border:1px solid rgba(59,130,246,0.45);color:#93c5fd;border-radius:7px;width:30px;height:30px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:0.85rem;">▾</button>
+          </div>
+          <datalist id="clientDatalist"></datalist>
+          <div class="suggestions-list" id="nameSuggestions"></div>
+        </div>
+        <div class="bairro-dropdown-wrap hidden" id="clientDropdownWrap">
+          <button type="button" class="bairro-dropdown-btn" id="btnToggleClientDropdown">
+            <span id="clientDropdownLabel">📋 Clientes / Destinos já salvos — toque para marcar</span>
+            <span id="clientDropdownArrow">▼</span>
+          </button>
+          <div class="bairro-dropdown-menu" id="clientDropdownMenu"></div>
+        </div>
+
+        <div class="address-row">
+          <div class="form-group">
+            <label for="streetName" id="lblStreet">Rua / Avenida *</label>
+            <input type="text" id="streetName" placeholder="Ex: Rua das Flores" required inputmode="text">
+          </div>
+          <div class="form-group">
+            <label for="houseNumber">Número</label>
+            <input type="text" id="houseNumber" placeholder="Ex: 27 A" inputmode="text">
+          </div>
+        </div>
+
+        <div class="address-row">
+          <div class="form-group">
+            <label for="neighborhoodName" id="lblNeighborhood">Bairro / Residencial *</label>
+            <div style="position:relative;display:flex;align-items:center;">
+              <input type="text" id="neighborhoodName" list="neighborhoodDatalist" placeholder="Digite ou clique na seta ▾" autocomplete="off" style="padding-right:38px;" required inputmode="text">
+              <button type="button" id="btnBairroArrow" title="Abrir lista de bairros salvos" style="position:absolute;right:4px;background:rgba(59,130,246,0.22);border:1px solid rgba(59,130,246,0.45);color:#93c5fd;border-radius:7px;width:30px;height:30px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:0.85rem;">▾</button>
+            </div>
+            <datalist id="neighborhoodDatalist"></datalist>
+          </div>
+          <div class="form-group">
+            <label for="cityName">Cidade</label>
+            <input type="text" id="cityName" value="Coroados" placeholder="Ex: Coroados" inputmode="text">
+          </div>
+        </div>
+        <div class="bairro-dropdown-wrap" id="bairroDropdownWrap">
+          <button type="button" class="bairro-dropdown-btn" id="btnToggleBairroDropdown">
+            <span id="bairroDropdownLabel">📋 Bairros — selecione ou cadastre aqui</span>
+            <span id="bairroDropdownArrow">▼</span>
+          </button>
+          <div class="bairro-dropdown-menu" id="bairroDropdownMenu">
+            <div class="bairro-quick-add">
+              <input type="text" id="quickNeighborhoodInput" placeholder="Não achou? Digite o bairro e grave..." inputmode="text">
+              <button type="button" class="btn-use-sm" id="btnQuickSaveNeighborhood">Gravar ✓</button>
+            </div>
+            <div id="bairroDropdownItems"></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <button type="button" class="btn btn-outline btn-geocode" id="btnGeocodeAddress">
+            🔍 Buscar Coordenadas e Bairro pelo Endereço Digitado
+          </button>
+        </div>
+
+        <div class="form-group">
+          <label for="ridePrice" id="lblPrice">Valor da Corrida (R$) — digite só números (ex: 1000 = R$ 10,00) *</label>
+          <input type="text" inputmode="numeric" id="ridePrice" class="money-input" placeholder="R$ 0,00" required>
+        </div>
+
+        <div class="form-group">
+          <div class="coords-header">
+            <label for="gpsCoords" class="mb-0">Coordenadas GPS (automático, pelo endereço ou colado do Google Maps)</label>
+            <a id="btnOpenGoogleMapsPin" href="https://www.google.com/maps" target="_blank" rel="noopener" class="maps-pin-link">🗺️ Abrir Google Maps</a>
+          </div>
+          <input type="text" id="gpsCoords" class="coords-input" placeholder="Cole coordenadas ou link do Google Maps (ex: -21.351234, -50.281234)" inputmode="text">
+        </div>
+
+        <div class="modal-actions-stack">
+          <button type="submit" class="btn btn-primary" id="btnSaveAndReturn">💾 Salvar e Voltar ao Início</button>
+          <button type="button" class="btn btn-outline" id="btnSaveAndAnother">➕ Salvar e Lançar Outra</button>
+          <button type="button" class="btn btn-outline btn-cancel-ghost" id="btnCancelModal">⬅️ Cancelar e Voltar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Telinha de Pagamento Avulso (sem fechar o caixa) - v2.38.0-cloud -->
+  <div class="modal-backdrop" id="paymentModal">
+    <div class="modal">
+      <div class="modal-header">
+        <button type="button" class="btn-back-top" id="btnBackFromPayment">⬅️ Voltar ao Início</button>
+        <div class="modal-title" id="payModalTitle">💵 Lançar Pagamento</div>
+      </div>
+
+      <div class="cash-box-panel">
+        <div class="cash-line">
+          <span>Origem / Caixa:</span>
+          <strong id="payModalOriginLabel" class="accent-green">Letícia</strong>
+        </div>
+        <div class="cash-line total">
+          <span>Saldo atual em aberto:</span>
+          <span id="payModalCurrentDue">R$ 0,00</span>
+        </div>
+        <p class="helper-caption mt-8 mb-0">
+          O caixa <strong>continua aberto</strong> após registrar este pagamento.
+        </p>
+      </div>
+
+      <form id="paymentForm">
+        <input type="hidden" id="payModalKind" value="payment">
+        <div class="address-row">
+          <div class="form-group">
+            <label for="payModalDate">Data do Pagamento *</label>
+            <input type="date" id="payModalDate" class="date-field" required>
+          </div>
+          <div class="form-group">
+            <label for="payModalTime">Hora *</label>
+            <input type="time" id="payModalTime" class="date-field" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="payModalMethod">Tipo de Pagamento *</label>
+          <select id="payModalMethod" class="select-field" required>
+            <option value="Pix">⚡ Pix</option>
+            <option value="Dinheiro">💵 Dinheiro</option>
+            <option value="Cartão / Outro">💳 Cartão / Outro</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="payModalAmount">Valor Pago (R$) — digite só números (ex: 1000 = R$ 10,00) *</label>
+          <input type="text" inputmode="numeric" id="payModalAmount" class="money-input" placeholder="R$ 0,00" required>
+        </div>
+
+        <div class="form-group">
+          <label for="payModalNote">Observação (opcional)</label>
+          <input type="text" id="payModalNote" placeholder="Ex: Pagamento da corrida da manhã..." inputmode="text">
+        </div>
+
+        <div id="payModalPreviewBanner" class="result-banner result-zero mb-12"></div>
+
+        <div class="modal-actions-stack">
+          <button type="submit" class="btn btn-primary" id="btnSaveStandalonePayment">✅ Registrar Pagamento (Manter Caixa Aberto)</button>
+          <button type="button" class="btn btn-outline btn-cancel-ghost" id="btnCancelPayment">⬅️ Cancelar e Voltar</button>
+        </div>
+      </form>
+
+      <div id="payModalDayListWrap" class="mt-14">
+        <p class="helper-label">Pagamentos avulsos já lançados nesta data:</p>
+        <div id="payModalDayList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="cashModal">
+    <div class="modal">
+      <div class="modal-header">
+        <button type="button" class="btn-back-top" id="btnBackFromCash">⬅️ Voltar ao Início</button>
+        <div class="modal-title">Caixa (<span id="cashModalDateTitle"></span>)</div>
+      </div>
+
+      <div class="cash-box-panel">
+        <div class="cash-line">
+          <span>Saldo anterior (abertura do dia):</span>
+          <span>
+            <strong id="modalOpeningBalance">R$ 0,00</strong>
+            <button type="button" id="btnEditOpeningModal" class="btn-inline-edit" title="Corrigir saldo anterior">✏️ Editar</button>
+          </span>
+        </div>
+        <div class="cash-line">
+          <span>Corridas de hoje:</span>
+          <strong id="modalDayRidesTotal">R$ 0,00</strong>
+        </div>
+        <div class="cash-line total">
+          <span id="modalDueLabel">Total a acertar:</span>
+          <span id="modalDueValue">R$ 0,00</span>
+        </div>
+
+        <div class="form-group mt-14 mb-6">
+          <label for="paymentInput">💵 Valor que ela pagou hoje (digite só números: ex: 1000 = R$ 10,00):</label>
+          <input type="text" inputmode="numeric" id="paymentInput" class="money-input" placeholder="R$ 0,00">
+          <div class="quick-pay-btns">
+            <button type="button" id="btnPayZero">Não pagou (R$ 0,00)</button>
+            <button type="button" id="btnPayExact">Pagou tudo</button>
+          </div>
+        </div>
+
+        <div id="closingPreviewBanner" class="result-banner result-zero"></div>
+
+        <div class="modal-actions-stack mt-12">
+          <button type="button" class="btn btn-primary" id="btnSaveCashClosing">✅ Confirmar Fechamento</button>
+          <button type="button" class="btn btn-outline btn-warning-outline hidden" id="btnReopenCashClosing">🔓 Reabrir Caixa (Desfazer Fechamento)</button>
+        </div>
+      </div>
+
+      <p class="helper-label">Extrato detalhado para enviar no WhatsApp:</p>
+      <textarea id="cashSummaryText" rows="9" readonly class="report-textarea"></textarea>
+      <div class="flex-row gap-10 mb-10">
+        <button type="button" class="btn btn-outline" id="btnCopySummary">📋 Copiar Texto</button>
+        <a id="btnShareWhatsApp" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp link-btn">💬 Enviar WhatsApp</a>
+      </div>
+      <button type="button" class="btn btn-outline" id="btnBottomBackCash">⬅️ Voltar para a Página Inicial</button>
+    </div>
+  </div>
+
+  <!-- Modal de Backup Completo (v2.38.0-cloud) -->
+  <div class="modal-backdrop modal-center" id="backupModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">💾 Backup Completo (v2.38.0-cloud)</div>
+        <button type="button" class="btn-back-top" id="btnCloseBackupModal">⬅️ Voltar</button>
+      </div>
+      <div id="backupPathBox" style="font-size:0.8rem;color:#93c5fd;background:rgba(15,23,42,0.75);border:1px solid var(--border);border-radius:10px;padding:9px 11px;margin-bottom:12px;word-break:break-all;">
+        📍 Rodando de: carregando...
+      </div>
+      <p class="modal-copy">
+        Salve uma cópia completa em <strong>.json</strong> (corridas, pagamentos, fechamentos, bairros, destinos, origens e ícone personalizado) antes de trocar de versão ou mexer no celular.
+      </p>
+      <div class="cash-box-panel mb-12" style="background:rgba(15,23,42,0.55);">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div>
+            <strong style="font-size:0.86rem;">📁 Pasta física de backup</strong>
+            <div id="backupFolderStatus" style="font-size:0.78rem;color:#94a3b8;margin-top:2px;">Nenhuma pasta conectada (salvando na pasta Downloads).</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn-use-sm" id="btnPickBackupFolder">Escolher pasta</button>
+            <button type="button" class="btn-danger-sm hidden" id="btnClearBackupFolder">Soltar</button>
+          </div>
+        </div>
+        <p style="font-size:0.74rem;color:#94a3b8;margin-top:6px;">No computador (Chrome/Edge), o app grava <strong>BKP_uber_AAAAMMDD_HHMMSS.json</strong> direto na pasta e apaga o 4º mais antigo.</p>
+      </div>
+      <div class="modal-actions-stack">
+        <button type="button" class="btn btn-primary" id="btnExportJsonBackup">⬇️ Exportar Backup (.json)</button>
+        <button type="button" class="btn btn-outline" id="btnImportJsonBackup">⬆️ Restaurar Backup (.json)</button>
+        <input type="file" id="backupFileInput" accept="application/json,.json" hidden>
+      </div>
+
+      <div class="cash-box-panel mt-14 mb-0">
+        <div class="reconcile-heading" style="margin-bottom:6px;">⚡ Backups Automáticos (últimos 3)</div>
+        <p class="helper-caption" style="margin-bottom:10px;">
+          A cada movimentação salva, o app cria um ponto automático aqui e apaga o mais antigo, mantendo sempre os últimos 3.
+        </p>
+        <div id="autoBackupsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop modal-center" id="exitModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">🚪 Sair ou Minimizar</div>
+        <button type="button" class="btn-back-top" id="btnCloseExitModal">⬅️ Voltar</button>
+      </div>
+      <p class="modal-copy">
+        Suas corridas e o saldo do caixa já ficam <strong>salvos automaticamente na memória</strong> do celular. Escolha o que deseja fazer agora:
+      </p>
+      <div class="modal-actions-stack">
+        <button type="button" class="btn btn-primary" id="btnMinimizeApp">⏸️ Minimizar / Deixar em Espera</button>
+        <p class="helper-caption">
+          Mantém o aplicativo aberto em segundo plano para você voltar rápido na próxima corrida (ou basta apertar o botão Home do seu celular).
+        </p>
+        <button type="button" class="btn btn-outline btn-danger-outline" id="btnCloseSession">🛑 Encerrar e Fechar Aplicativo</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop modal-center" id="shortcutModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">📲 Ícone na Tela Inicial</div>
+        <button type="button" class="btn-back-top" id="btnCloseShortcutModal">⬅️ Voltar</button>
+      </div>
+      <p class="modal-copy">
+        Para não precisar procurar o arquivo em Downloads toda vez, coloque um <strong>ícone direto na tela do celular</strong> (igual aplicativo):
+      </p>
+      <button type="button" class="btn btn-primary mb-12" id="btnDirectPwaInstall">⚡ Instalar Aplicativo Agora</button>
+      <p id="pwaInstallNote" class="install-note">
+        Em arquivos abertos direto da pasta <em>Downloads</em> (<code>file://</code>), o Chrome costuma bloquear ou mostrar ícone de atalho. Se o botão acima não abrir a instalação, use o menu do navegador:
+      </p>
+      <ol class="step-list">
+        <li>No canto superior direito do <strong>Google Chrome</strong>, toque nos <strong>3 pontinhos (⋮)</strong>.</li>
+        <li>Toque em <strong>"Adicionar à tela inicial"</strong> (ou <em>Instalar aplicativo</em>).</li>
+        <li>Confirme o nome <strong>Uber da Filha</strong> e toque em <strong>Adicionar</strong>.</li>
+      </ol>
+      <p class="install-tip">💡 Dica: Também toque em <strong>Favoritos (⭐)</strong> no menu do Chrome para deixar salvo lá dentro!</p>
+      <button type="button" class="btn btn-primary" id="btnDoneShortcut">✅ Entendi, Voltar ao App</button>
+    </div>
+  </div>
+
+  <div class="standby-screen" id="standbyScreen">
+    <div class="standby-card">
+      <div class="standby-emoji">🚗💤</div>
+      <h2 class="standby-title">Aplicativo em Espera</h2>
+      <p class="standby-copy">
+        Seus dados estão salvos na memória. Você pode trocar de aplicativo no celular ou tocar abaixo para retomar as corridas.
+      </p>
+      <div class="standby-box">
+        <div class="standby-label">Resumo de Hoje (<span id="standbyDate"></span>)</div>
+        <div class="standby-total" id="standbyTotal">R$ 0,00</div>
+      </div>
+      <button type="button" class="btn btn-primary" id="btnResumeApp">▶️ Voltar para o Controle</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="reconcileModal">
+    <div class="modal">
+      <div class="modal-header">
+        <button type="button" class="btn-back-top" id="btnBackFromReconcile">⬅️ Voltar ao Início</button>
+        <div class="modal-title">⚖️ Conferir e Reorganizar Saldo</div>
+      </div>
+
+      <div class="cash-box-panel" id="reconcileDiagnosticBox"></div>
+
+      <div class="cash-box-panel">
+        <div class="reconcile-heading">🧮 Simular / Lançar Pagamento e Ver Sobra ou Falta</div>
+        <div class="cash-line">
+          <span>Corridas da origem (<strong id="recOriginName"></strong>):</span>
+          <strong id="recRidesSum">R$ 0,00</strong>
+        </div>
+        <div class="cash-line">
+          <span>Pagamentos já fechados:</span>
+          <strong id="recPaidSum">R$ 0,00</strong>
+        </div>
+        <div class="cash-line">
+          <span>Saldo acumulado atual:</span>
+          <strong id="recCurrentBalance">R$ 0,00</strong>
+        </div>
+
+        <div class="form-group mt-10 mb-6">
+          <label for="recExtraPayment">💵 Novo pagamento a lançar agora (ex: 6000 = R$ 60,00):</label>
+          <input type="text" inputmode="numeric" id="recExtraPayment" class="money-input" placeholder="R$ 0,00">
+        </div>
+        <div id="recSimulationBanner" class="result-banner result-zero"></div>
+
+        <div class="modal-actions-stack mt-12">
+          <button type="button" class="btn btn-primary" id="btnApplySimulatedPayment">✅ Registrar Pagamento na Data Atual</button>
+          <button type="button" class="btn btn-outline btn-warning-outline" id="btnRebuildLedgerClean">
+            🔄 Reorganizar Saldo Pela Soma das Corridas (Limpar Travas Manuais)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop modal-center" id="editOpeningModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">✏️ Corrigir Saldo Anterior</div>
+        <button type="button" class="btn-back-top" id="btnCloseEditOpening">⬅️ Voltar</button>
+      </div>
+      <p class="modal-copy">
+        Ajuste o saldo de abertura da origem <strong id="editOpeningOriginLabel" class="accent-green"></strong> na data <strong id="editOpeningDateLabel"></strong>. Os dias seguintes serão recalculados automaticamente.
+      </p>
+      <div class="form-group">
+        <label for="editOpeningType">Tipo do saldo anterior:</label>
+        <select id="editOpeningType" class="select-field">
+          <option value="debt">Saldo devedor a receber (+)</option>
+          <option value="credit">Crédito pago a mais (-)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="editOpeningAmount">Valor correto (digite só números: ex: 5500 = R$ 55,00):</label>
+        <input type="text" inputmode="numeric" id="editOpeningAmount" class="money-input" placeholder="R$ 0,00">
+      </div>
+      <div class="modal-actions-stack mt-14">
+        <button type="button" class="btn btn-primary" id="btnSaveEditOpening">💾 Salvar Saldo Corrigido</button>
+        <button type="button" class="btn btn-outline btn-warning-outline" id="btnResetEditOpening">🔄 Voltar ao Cálculo Automático</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="reportModal">
+    <div class="modal">
+      <div class="modal-header">
+        <button type="button" class="btn-back-top" id="btnBackFromReport">⬅️ Voltar ao Início</button>
+        <div class="modal-title">📊 Relatórios</div>
+      </div>
+
+      <div class="cash-box-panel">
+        <div class="address-row mb-10">
+          <div class="form-group">
+            <label for="reportStartDate">Data Inicial</label>
+            <input type="date" id="reportStartDate" class="date-field">
+          </div>
+          <div class="form-group">
+            <label for="reportEndDate">Data Final</label>
+            <input type="date" id="reportEndDate" class="date-field">
+          </div>
+        </div>
+
+        <div class="quick-pay-btns mb-12">
+          <button type="button" id="btnReportThisMonth">Este Mês</button>
+          <button type="button" id="btnReportPrevMonth">Mês Passado</button>
+          <button type="button" id="btnReportToday">Apenas Hoje</button>
+        </div>
+
+        <div class="form-group mb-6">
+          <label for="reportGroupFilter">Agrupar / Filtrar por Origem ou Pessoa</label>
+          <select id="reportGroupFilter" class="select-field select-card">
+            <option value="__ALL__">Todos (Agrupado por Letícia, Particular, etc.)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="reportSummaryCards" class="mb-14"></div>
+
+      <p class="helper-label">Relatório pronto para copiar ou enviar no WhatsApp:</p>
+      <textarea id="reportTextArea" rows="10" readonly class="report-textarea"></textarea>
+      <div class="flex-row gap-10 mb-10">
+        <button type="button" class="btn btn-outline" id="btnCopyReport">📋 Copiar Relatório</button>
+        <a id="btnShareReportWhatsApp" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp link-btn">💬 Enviar WhatsApp</a>
+      </div>
+      <div class="mb-10">
+        <button type="button" class="btn btn-primary" id="btnExportReportCsv" style="width:100%;">📥 Exportar Todas as Tabelas (CSV por Período)</button>
+      </div>
+      <button type="button" class="btn btn-outline" id="btnBottomBackReport">⬅️ Voltar para a Página Inicial</button>
+    </div>
+  </div>
+
+  <!-- Estúdio de Ícone PWA a partir de Foto (v2.38.0-cloud) -->
+  <div class="modal-backdrop modal-center" id="iconStudioModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">🖼️ Gerador de Ícone (Foto → App)</div>
+        <button type="button" class="btn-back-top" id="btnCloseIconStudio">⬅️ Voltar</button>
+      </div>
+      <p class="modal-copy">
+        Escolha uma foto (ex.: da Lelê ou do carro) para gerar um ícone quadrado no estilo do app, baixar os arquivos <strong>PNG</strong> (192×192 e 512×512) e aplicar na tela inicial.
+      </p>
+
+      <div class="form-group">
+        <label for="iconPhotoInput">1. Selecionar foto do celular / computador</label>
+        <input type="file" id="iconPhotoInput" accept="image/*" class="file-input">
+      </div>
+
+      <div class="address-row">
+        <div class="form-group">
+          <label for="iconFrameStyle">2. Estilo do ícone</label>
+          <select id="iconFrameStyle" class="select-field">
+            <option value="rounded-badge">Moldura esmeralda + selo</option>
+            <option value="full-bleed">Foto cheia arredondada</option>
+            <option value="polaroid-car">Cartão escuro + badge 🚗</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="iconZoomRange">Zoom</label>
+          <input type="number" id="iconZoomRange" min="100" max="200" step="5" value="100" inputmode="numeric">
+        </div>
+      </div>
+
+      <div class="icon-preview-wrap">
+        <canvas id="iconPreviewCanvas" width="256" height="256" class="icon-preview-canvas"></canvas>
+        <div class="icon-preview-meta">
+          <div class="badge-status badge-closed" id="iconActiveStatus">Ícone atual: padrão embutido</div>
+          <p class="helper-caption mt-8">
+            Ao baixar, salve <code>icon-192.png</code> e <code>icon-512.png</code> na pasta <code>uber-da-filha/</code> (ou use o ícone ativo nesta sessão).
+          </p>
+        </div>
+      </div>
+
+      <div class="modal-actions-stack mt-12">
+        <button type="button" class="btn btn-primary" id="btnApplyIconToApp">✅ Usar Este Ícone no App Agora</button>
+        <div class="flex-row gap-8">
+          <button type="button" class="btn btn-outline" id="btnDownloadIcon192">⬇️ PNG 192px</button>
+          <button type="button" class="btn btn-outline" id="btnDownloadIcon512">⬇️ PNG 512px</button>
+        </div>
+        <button type="button" class="btn btn-outline btn-warning-outline" id="btnResetCustomIcon">🔄 Restaurar Ícone Padrão</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+const __m = {};
+__m['firebase-store'] = (() => {
+
+// Uber da Filha - firebase-store.js - v2.38.0-cloud (boot seguro)
+const firebaseConfig = {
+  apiKey: 'AIzaSyCWheJDJl6tqfo3CyzSd_LHKIrqIrmnHgs',
+  authDomain: 'uber-da-filha.firebaseapp.com',
+  projectId: 'uber-da-filha',
+  storageBucket: 'uber-da-filha.firebasestorage.app',
+  messagingSenderId: '774034561114',
+  appId: '1:774034561114:web:e3b576c9fcd540a15aa063'
+};
+
+const SDK_BASE = 'https://www.gstatic.com/firebasejs/11.6.0';
+let sdkPromise = null;
+let lastLocalWriteSeq = 0;
+
+function withTimeout(promise, ms = 6000) {
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => setTimeout(() => reject(new Error('Tempo esgotado ao carregar Firebase')), ms))
+  ]);
+}
+
+async function getFirebaseContext() {
+  if (sdkPromise) return sdkPromise;
+
+  sdkPromise = (async () => {
+    try {
+      const [appMod, fsMod, authMod] = await withTimeout(
+        Promise.all([
+          import(`${SDK_BASE}/firebase-app.js`),
+          import(`${SDK_BASE}/firebase-firestore.js`),
+          import(`${SDK_BASE}/firebase-auth.js`)
+        ]),
+        7000
+      );
+
+      const app = appMod.initializeApp(firebaseConfig);
+      const db = fsMod.getFirestore(app);
+      const stateDocRef = fsMod.doc(db, 'uber_da_filha_state', 'principal');
+      const snapshotsColRef = fsMod.collection(db, 'uber_da_filha_snapshots');
+
+      return { fsMod, stateDocRef, snapshotsColRef, authMod, auth: authMod.getAuth(app) };
+    } catch (err) {
+      sdkPromise = null;
+      throw err;
+    }
+  })();
+
+  return sdkPromise;
+}
+
+async function salvarEstadoNaNuvem(payload, reason = 'Movimentação') {
+  const { fsMod, stateDocRef } = await getFirebaseContext();
+  const cleanData = { ...(payload?.data || payload || {}) };
+  delete cleanData.customIcon;
+
+  const writeSeq = Number(cleanData.writeSeq || ++lastLocalWriteSeq);
+  cleanData.writeSeq = writeSeq;
+  lastLocalWriteSeq = Math.max(lastLocalWriteSeq, writeSeq);
+
+  const docBody = {
+    app: 'Uber da Filha',
+    version: '2.38.0-cloud',
+    reason,
+    writeSeq,
+    updatedAt: new Date().toISOString(),
+    data: cleanData
+  };
+
+  await fsMod.setDoc(stateDocRef, docBody, { merge: false });
+  return docBody;
+}
+
+async function registrarSnapshotNaNuvem(payload, reason = 'Backup') {
+  const { fsMod, snapshotsColRef } = await getFirebaseContext();
+  const cleanData = { ...(payload?.data || payload || {}) };
+  delete cleanData.customIcon;
+
+  await fsMod.addDoc(snapshotsColRef, {
+    app: 'Uber da Filha',
+    version: '2.38.0-cloud',
+    reason,
+    createdAt: new Date().toISOString(),
+    counts: {
+      rides: Array.isArray(cleanData.rides) ? cleanData.rides.length : 0,
+      payments: Array.isArray(cleanData.payments) ? cleanData.payments.length : 0
+    },
+    data: cleanData
+  });
+}
+
+async function carregarEstadoDaNuvem() {
+  const { fsMod, stateDocRef } = await getFirebaseContext();
+  const snap = await fsMod.getDoc(stateDocRef);
+  if (!snap.exists()) return null;
+  const raw = snap.data();
+  return raw?.data || null;
+}
+
+function observarEstadoDaNuvem(onRemoteData) {
+  let active = true;
+  let unsubscribe = null;
+
+  getFirebaseContext()
+    .then(({ fsMod, stateDocRef }) => {
+      if (!active) return;
+      unsubscribe = fsMod.onSnapshot(
+        stateDocRef,
+        { includeMetadataChanges: true },
+        (snap) => {
+          if (!active || !snap.exists()) return;
+          if (snap.metadata?.hasPendingWrites) return;
+
+          const raw = snap.data();
+          const remoteSeq = Number(raw?.writeSeq || raw?.data?.writeSeq || 0);
+          if (remoteSeq && remoteSeq <= lastLocalWriteSeq) return;
+
+          if (raw?.data && typeof onRemoteData === 'function') {
+            onRemoteData(raw.data, raw.updatedAt || '');
+          }
+        }
+      );
+    })
+    .catch(() => {
+      // Mantém o app operando com localStorage se a nuvem não responder
+    });
+
+  return () => {
+    active = false;
+    if (typeof unsubscribe === 'function') unsubscribe();
+  };
+}
+
+
+// Login com Google
+async function esperarUsuario() {
+  const { authMod, auth } = await getFirebaseContext();
+  return new Promise(resolve => {
+    let stop = null;
+    stop = authMod.onAuthStateChanged(auth, user => { setTimeout(() => stop && stop(), 0); resolve(user); });
+  });
+}
+
+async function entrarComGoogle() {
+  const { authMod, auth } = await getFirebaseContext();
+  const provider = new authMod.GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: 'select_account' });
+  await authMod.signInWithPopup(auth, provider);
+}
+
+async function sairDaConta() {
+  const { authMod, auth } = await getFirebaseContext();
+  await authMod.signOut(auth);
+}
+
+return {salvarEstadoNaNuvem, registrarSnapshotNaNuvem, carregarEstadoDaNuvem, observarEstadoDaNuvem, esperarUsuario, entrarComGoogle, sairDaConta};
+})();
+__m['storage'] = (() => {
+const {
+  salvarEstadoNaNuvem,
+  registrarSnapshotNaNuvem,
+  carregarEstadoDaNuvem,
+  observarEstadoDaNuvem
+} = __m['firebase-store'];
+// Uber da Filha - storage.js - v2.38.0-cloud
+
+const KEYS = {
+  rides: 'uber_filha_rides_v1',
+  payments: 'uber_filha_payments_v1',
+  contacts: 'uber_filha_contacts_v1',
+  closings: 'uber_filha_closings_v1',
+  openings: 'uber_filha_openings_v1',
+  openingOverrides: 'uber_filha_opening_overrides_v1',
+  regionMemory: 'uber_filha_region_memory_v1',
+  meta: 'uber_filha_meta_v1',
+  icon: 'uber_filha_custom_icon_v1'
+};
+
+const state = {
+  currentDate: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10),
+  selectedCashOrigin: 'Letícia',
+  rides: [],
+  payments: [],
+  contacts: [],
+  closings: {},
+  openings: {},
+  openingOverrides: {},
+  regionMemory: [],
+  meta: { writeSeq: 0, lastCloudSync: '', lastCloudError: '' },
+  editingRideId: null,
+  editingContactId: null
+};
+
+let localWriteSeq = 0;
+let lastCloudWriteTime = 0;
+let cloudQueue = Promise.resolve();
+let unsubscribeCloud = null;
+
+function isPlainObject(value) {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+}
+
+function safeGet(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function safeSet(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch (err) {
+    alert(`Erro ao gravar localStorage (${key}): ${err?.message || err}`);
+    return false;
+  }
+}
+
+function writeStateToLocalStorageOnly() {
+  safeSet(KEYS.rides, Array.isArray(state.rides) ? state.rides : []);
+  safeSet(KEYS.payments, Array.isArray(state.payments) ? state.payments : []);
+  safeSet(KEYS.contacts, Array.isArray(state.contacts) ? state.contacts : []);
+  safeSet(KEYS.closings, isPlainObject(state.closings) ? state.closings : {});
+  safeSet(KEYS.openings, isPlainObject(state.openings) ? state.openings : {});
+  safeSet(KEYS.openingOverrides, isPlainObject(state.openingOverrides) ? state.openingOverrides : {});
+  safeSet(KEYS.regionMemory, Array.isArray(state.regionMemory) ? state.regionMemory : []);
+  safeSet(KEYS.meta, state.meta || { writeSeq: localWriteSeq });
+}
+
+function buildPayloadData() {
+  return {
+    currentDate: state.currentDate,
+    selectedCashOrigin: state.selectedCashOrigin,
+    rides: Array.isArray(state.rides) ? state.rides : [],
+    payments: Array.isArray(state.payments) ? state.payments : [],
+    contacts: Array.isArray(state.contacts) ? state.contacts : [],
+    closings: isPlainObject(state.closings) ? state.closings : {},
+    openings: isPlainObject(state.openings) ? state.openings : {},
+    openingOverrides: isPlainObject(state.openingOverrides) ? state.openingOverrides : {},
+    regionMemory: Array.isArray(state.regionMemory) ? state.regionMemory : [],
+    writeSeq: localWriteSeq
+  };
+}
+
+function applyRemoteDataToState(remoteData) {
+  if (!isPlainObject(remoteData)) return false;
+  const remoteSeq = Number(remoteData.writeSeq || 0);
+  if (remoteSeq && remoteSeq < localWriteSeq) return false;
+  if (Date.now() - lastCloudWriteTime < 3000 && remoteSeq <= localWriteSeq) return false;
+
+  state.rides = Array.isArray(remoteData.rides) ? remoteData.rides : [];
+  state.payments = Array.isArray(remoteData.payments) ? remoteData.payments : [];
+  state.contacts = Array.isArray(remoteData.contacts) ? remoteData.contacts : [];
+  state.closings = isPlainObject(remoteData.closings) ? remoteData.closings : {};
+  state.openings = isPlainObject(remoteData.openings) ? remoteData.openings : {};
+
+  if (isPlainObject(remoteData.openingOverrides)) {
+    state.openingOverrides = remoteData.openingOverrides;
+  }
+  if (Array.isArray(remoteData.regionMemory)) {
+    state.regionMemory = remoteData.regionMemory;
+  }
+  if (remoteData.selectedCashOrigin) {
+    state.selectedCashOrigin = remoteData.selectedCashOrigin;
+  }
+
+  localWriteSeq = Math.max(localWriteSeq, remoteSeq);
+  state.meta = {
+    ...(state.meta || {}),
+    selectedCashOrigin: state.selectedCashOrigin,
+    writeSeq: localWriteSeq,
+    lastCloudSync: new Date().toISOString(),
+    lastCloudError: ''
+  };
+  writeStateToLocalStorageOnly();
+  return true;
+}
+
+function loadData() {
+  state.rides = safeGet(KEYS.rides, []);
+  state.payments = safeGet(KEYS.payments, []);
+  state.contacts = safeGet(KEYS.contacts, []);
+  state.closings = safeGet(KEYS.closings, {});
+  state.openings = safeGet(KEYS.openings, {});
+  state.openingOverrides = safeGet(KEYS.openingOverrides, {});
+  state.regionMemory = safeGet(KEYS.regionMemory, []);
+  if (!Array.isArray(state.regionMemory)) state.regionMemory = [];
+  state.meta = safeGet(KEYS.meta, { writeSeq: 0, lastCloudSync: '', lastCloudError: '' });
+
+  localWriteSeq = Number(state.meta?.writeSeq || 0);
+  if (state.meta?.selectedCashOrigin) {
+    state.selectedCashOrigin = state.meta.selectedCashOrigin;
+  }
+}
+
+function enqueueCloudSave(snapshotPayload, seqAtEnqueue, reason, retriesLeft = 1) {
+  cloudQueue = cloudQueue.then(async () => {
+    if (seqAtEnqueue < localWriteSeq && retriesLeft === 0) return;
+    try {
+      lastCloudWriteTime = Date.now();
+      await salvarEstadoNaNuvem({ ...snapshotPayload, writeSeq: seqAtEnqueue }, reason);
+      if (seqAtEnqueue >= Number(state.meta?.writeSeq || 0) - 1) {
+        state.meta.lastCloudSync = new Date().toISOString();
+        state.meta.lastCloudError = '';
+        safeSet(KEYS.meta, state.meta);
+      }
+    } catch (err) {
+      const code = err?.code || 'sem-codigo';
+      const msg = err?.message || String(err);
+      state.meta.lastCloudError = `${code}: ${msg}`;
+      safeSet(KEYS.meta, state.meta);
+
+      if (retriesLeft > 0) {
+        await new Promise(resolve => setTimeout(resolve, 1200));
+        enqueueCloudSave(snapshotPayload, seqAtEnqueue, reason, retriesLeft - 1);
+        return;
+      }
+
+      showToast(`Falha nuvem (${code})`);
+      alert(`Erro Firestore ao salvar (${code}):\n${msg}`);
+    }
+  });
+}
+
+function saveData(reason = 'Movimentação') {
+  // Usa o relógio: a gravação mais nova sempre vence a mais antiga
+  localWriteSeq = Math.max(localWriteSeq + 1, Date.now());
+  state.meta = {
+    ...(state.meta || {}),
+    selectedCashOrigin: state.selectedCashOrigin,
+    writeSeq: localWriteSeq,
+    lastLocalSave: new Date().toISOString()
+  };
+  writeStateToLocalStorageOnly();
+
+  const snapshotPayload = buildPayloadData();
+  const seqAtEnqueue = localWriteSeq;
+  enqueueCloudSave(snapshotPayload, seqAtEnqueue, reason, 1);
+}
+
+async function exportCloudSnapshot(reason = 'Backup manual') {
+  try {
+    await registrarSnapshotNaNuvem(buildPayloadData(), reason);
+    showToast('Snapshot enviado à nuvem');
+  } catch (err) {
+    const code = err?.code || 'sem-codigo';
+    const msg = err?.message || String(err);
+    alert(`Erro Firestore no snapshot (${code}):\n${msg}`);
+  }
+}
+
+async function syncFromCloud(onUpdated) {
+  try {
+    const remoteData = await carregarEstadoDaNuvem();
+    if (remoteData && applyRemoteDataToState(remoteData) && typeof onUpdated === 'function') {
+      onUpdated();
+    }
+    state.meta.lastCloudError = '';
+    state.meta.lastCloudSync = new Date().toISOString();
+    safeSet(KEYS.meta, state.meta);
+  } catch (err) {
+    const code = err?.code || 'sem-codigo';
+    const msg = err?.message || String(err);
+    state.meta.lastCloudError = `${code}: ${msg}`;
+    safeSet(KEYS.meta, state.meta);
+    alert(`Erro Firestore ao ler (${code}):\n${msg}`);
+  }
+}
+
+function subscribeToCloudUpdates(onUpdated) {
+  if (typeof unsubscribeCloud === 'function') {
+    unsubscribeCloud();
+    unsubscribeCloud = null;
+  }
+  try {
+    unsubscribeCloud = observarEstadoDaNuvem((remoteData) => {
+      if (applyRemoteDataToState(remoteData) && typeof onUpdated === 'function') {
+        onUpdated();
+      }
+    });
+  } catch (err) {
+    const code = err?.code || 'sem-codigo';
+    alert(`Erro Firestore ao escutar (${code}):\n${err?.message || err}`);
+  }
+}
+
+function attachMoneyMask(input) {
+  if (!input) return;
+  // Ao tocar no campo, seleciona tudo: o que for digitado substitui o valor
+  const selectAll = () => setTimeout(() => input.select(), 0);
+  input.addEventListener('focus', selectAll);
+  input.addEventListener('click', selectAll);
+  input.addEventListener('input', () => {
+    const digits = input.value.replace(/\D/g, '');
+    const num = Number(digits || 0) / 100;
+    input.value = num.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    input.dispatchEvent(new Event('moneychange', { bubbles: true }));
+  });
+}
+
+function buildFullAddress(street = '', number = '', neighborhood = '') {
+  const parts = [String(street || '').trim(), String(number || '').trim()].filter(Boolean).join(', ');
+  return [parts, String(neighborhood || '').trim()].filter(Boolean).join(' - ');
+}
+
+function parseAddressParts(obj = {}) {
+  return {
+    street: obj.street || '',
+    number: obj.number || '',
+    neighborhood: obj.neighborhood || '',
+    city: obj.city || 'Coroados'
+  };
+}
+
+function formatMoney(value) {
+  const n = Number(value || 0);
+  return Math.abs(n).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+}
+
+function escapeHtml(str = '') {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function showToast(msg = '') {
+  let toast = document.getElementById('appToast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'appToast';
+    toast.style.cssText = 'pointer-events:none;position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:9999;box-shadow:0 6px 20px rgba(0,0,0,.35);';
+    document.body.appendChild(toast);
+  }
+  toast.textContent = msg;
+  toast.style.opacity = '1';
+  toast.style.transition = 'opacity .3s';
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { toast.style.opacity = '0'; }, 2800);
+}
+
+
+return {state, loadData, saveData, exportCloudSnapshot, syncFromCloud, subscribeToCloudUpdates, attachMoneyMask, buildFullAddress, parseAddressParts, formatMoney, escapeHtml, showToast};
+})();
+__m['ledger'] = (() => {
+const { state } = __m['storage'];
+// Uber da Filha - ledger.js - v2.38.0-cloud
+const MODULE_VERSION = '2.38.0-cloud';
+
+
+function normalizeOriginKey(originVal) {
+  return String(originVal || 'Letícia')
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '') || 'leticia';
+}
+
+function getOriginKey(originVal) {
+  return normalizeOriginKey(originVal);
+}
+
+function getClosingRecordForDateAndOrigin(dateStr, originVal) {
+  const closings = state.closings || {};
+  const dayEntry = closings[dateStr];
+  if (!dayEntry) return null;
+  const oKey = getOriginKey(originVal);
+
+  if (dayEntry.byOrigin && typeof dayEntry.byOrigin === 'object') {
+    if (dayEntry.byOrigin[oKey]) return dayEntry.byOrigin[oKey];
+    if (oKey === 'leticia' && dayEntry.paid !== undefined) {
+      return {
+        paid: Number(dayEntry.paid || 0),
+        closingBalance: Number(dayEntry.closingBalance || 0),
+        closedAtTime: dayEntry.closedAtTime || ''
+      };
+    }
+    return null;
+  }
+  if (oKey === 'leticia' && dayEntry.paid !== undefined) {
+    return {
+      paid: Number(dayEntry.paid || 0),
+      closingBalance: Number(dayEntry.closingBalance || 0),
+      closedAtTime: dayEntry.closedAtTime || ''
+    };
+  }
+  return null;
+}
+
+function setClosingRecordForDateAndOrigin(dateStr, originVal, recordObj) {
+  if (!state.closings || typeof state.closings !== 'object') state.closings = {};
+  const oKey = getOriginKey(originVal);
+  if (!state.closings[dateStr] || typeof state.closings[dateStr] !== 'object') {
+    state.closings[dateStr] = { byOrigin: {} };
+  }
+  if (!state.closings[dateStr].byOrigin || typeof state.closings[dateStr].byOrigin !== 'object') {
+    state.closings[dateStr].byOrigin = {};
+  }
+  state.closings[dateStr].byOrigin[oKey] = recordObj;
+}
+
+function getLedgerForDate(targetDate, originFilter = null) {
+  const activeOrigin = originFilter || state.selectedCashOrigin || 'Letícia';
+  const activeOriginKey = getOriginKey(activeOrigin);
+  const rides = Array.isArray(state.rides) ? state.rides : [];
+  const payments = Array.isArray(state.payments) ? state.payments : [];
+  const closings = state.closings && typeof state.closings === 'object' ? state.closings : {};
+  const openingOverrides = state.openingOverrides && typeof state.openingOverrides === 'object'
+    ? state.openingOverrides
+    : {};
+
+  const allDatesSet = new Set([targetDate]);
+  rides.forEach(r => {
+    if (r.date && getOriginKey(r.origin || 'Letícia') === activeOriginKey) allDatesSet.add(r.date);
+  });
+  payments.forEach(p => {
+    if (p.date && getOriginKey(p.origin || 'Letícia') === activeOriginKey) allDatesSet.add(p.date);
+  });
+  Object.keys(closings).forEach(d => {
+    if (d && getClosingRecordForDateAndOrigin(d, activeOrigin)) allDatesSet.add(d);
+  });
+  Object.keys(openingOverrides).forEach(k => {
+    const [dPart, oPart] = k.split('|');
+    if (dPart && oPart === activeOriginKey) allDatesSet.add(dPart);
+  });
+
+  const sortedDates = Array.from(allDatesSet).sort();
+  let runningBalance = 0;
+
+  for (const d of sortedDates) {
+    const overrideKey = `${d}|${activeOriginKey}`;
+    const hasOpeningOverride = Object.prototype.hasOwnProperty.call(openingOverrides, overrideKey);
+    const openingBalance = hasOpeningOverride ? Number(openingOverrides[overrideKey] || 0) : runningBalance;
+    const dayRides = rides.filter(r => r.date === d && getOriginKey(r.origin || 'Letícia') === activeOriginKey);
+    const ridesTotal = dayRides.reduce((acc, r) => acc + (r.isCourtesy ? 0 : Number(r.price || 0)), 0);
+    const dayPayments = payments.filter(p => p.date === d && getOriginKey(p.origin || 'Letícia') === activeOriginKey);
+    const dayOnlyPaymentsTotal = dayPayments.filter(p => p.kind !== 'reimbursement').reduce((acc, p) => acc + Number(p.amount || 0), 0);
+    const dayReimbursementsTotal = dayPayments.filter(p => p.kind === 'reimbursement').reduce((acc, p) => acc + Number(p.amount || 0), 0);
+    const dayPaymentsTotal = dayOnlyPaymentsTotal - dayReimbursementsTotal;
+    const grossDue = openingBalance + ridesTotal + dayReimbursementsTotal;
+    const totalDue = grossDue - dayOnlyPaymentsTotal;
+
+    const closingInfo = getClosingRecordForDateAndOrigin(d, activeOrigin);
+    const isClosed = closingInfo !== null;
+    const paid = isClosed ? Number(closingInfo.paid || 0) : 0;
+    const closedAtTime = isClosed ? (closingInfo.closedAtTime || '') : '';
+    const dayHasCreditOnly = dayRides.length > 0 && dayRides.every(r => !!r.isCredit);
+    const rawClosing = isClosed ? (totalDue - paid) : totalDue;
+    const closingBalance = (rawClosing > 0 && dayHasCreditOnly) ? 0 : rawClosing;
+
+    if (d === targetDate) {
+      return {
+        date: d,
+        origin: activeOrigin,
+        openingBalance,
+        hasOpeningOverride,
+        dayRides,
+        ridesTotal,
+        dayPayments,
+        dayPaymentsTotal,
+        dayOnlyPaymentsTotal,
+        dayReimbursementsTotal,
+        grossDue,
+        totalDue,
+        isClosed,
+        paid,
+        closedAtTime,
+        closingBalance
+      };
+    }
+    runningBalance = closingBalance;
+  }
+
+  return {
+    date: targetDate,
+    origin: activeOrigin,
+    openingBalance: 0,
+    hasOpeningOverride: false,
+    dayRides: [],
+    ridesTotal: 0,
+    dayPayments: [],
+    dayPaymentsTotal: 0,
+    dayOnlyPaymentsTotal: 0,
+    dayReimbursementsTotal: 0,
+    grossDue: 0,
+    totalDue: 0,
+    isClosed: false,
+    paid: 0,
+    closedAtTime: '',
+    closingBalance: 0
+  };
+}
+
+
+return {MODULE_VERSION, getOriginKey, getClosingRecordForDateAndOrigin, setClosingRecordForDateAndOrigin, getLedgerForDate};
+})();
+__m['geo'] = (() => {
+const { state, escapeHtml, showToast } = __m['storage'];
+// Uber da Filha - geo.js - v2.38.0-cloud
+const MODULE_VERSION = '2.38.0-cloud';
+
+
+function normalizeText(val) {
+  return String(val || '')
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
+
+function ensureRegionMemory() {
+  if (!Array.isArray(state.regionMemory)) state.regionMemory = [];
+}
+
+function getDistanceMeters(lat1, lon1, lat2, lon2) {
+  const R = 6371000;
+  const toRad = deg => (deg * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function learnRegionNeighborhood(street, coordsStr, neighborhood, cityName = '') {
+  ensureRegionMemory();
+  const cleanBairro = String(neighborhood || '').trim();
+  if (!cleanBairro || normalizeText(cleanBairro) === 'centro') return;
+  const cityVal = String(cityName || document.getElementById('cityName')?.value || 'Coroados').trim() || 'Coroados';
+  const cityKey = normalizeText(cityVal);
+  const streetKey = normalizeText(street);
+  let lat = null, lon = null;
+  if (coordsStr && coordsStr.includes(',')) {
+    const parts = coordsStr.split(',').map(v => parseFloat(v.trim()));
+    if (!isNaN(parts[0]) && !isNaN(parts[1])) { lat = parts[0]; lon = parts[1]; }
+  }
+  const existingIdx = state.regionMemory.findIndex(item => {
+    const sameCity = !item.cityKey || item.cityKey === cityKey;
+    return sameCity && ((streetKey && item.streetKey === streetKey) || (lat !== null && item.lat !== null && getDistanceMeters(lat, lon, item.lat, item.lon) <= 200));
+  });
+  const entry = { streetKey, city: cityVal, cityKey, lat, lon, neighborhood: cleanBairro, updatedAt: Date.now() };
+  if (existingIdx >= 0) state.regionMemory[existingIdx] = entry;
+  else state.regionMemory.unshift(entry);
+}
+
+function findLearnedNeighborhood(street, lat, lon, expectedCity = '') {
+  ensureRegionMemory();
+  const streetKey = normalizeText(street);
+  const cityKey = normalizeText(expectedCity || document.getElementById('cityName')?.value || '');
+  if (lat !== null && lon !== null) {
+    let bestMatch = null, bestDist = 351;
+    for (const item of state.regionMemory) {
+      if (cityKey && item.cityKey && item.cityKey !== cityKey) continue;
+      if (item.lat !== null && item.lon !== null && item.neighborhood) {
+        const dist = getDistanceMeters(lat, lon, item.lat, item.lon);
+        if (dist < bestDist) { bestDist = dist; bestMatch = item.neighborhood; }
+      }
+    }
+    if (bestMatch) return bestMatch;
+  }
+  if (streetKey) {
+    const byStreet = state.regionMemory.find(item => item.streetKey === streetKey && item.neighborhood && (!cityKey || !item.cityKey || item.cityKey === cityKey));
+    if (byStreet) return byStreet.neighborhood;
+  }
+  return '';
+}
+
+function parseCoordsFromAnyInput(rawVal) {
+  const txt = String(rawVal || '').trim();
+  if (!txt) return null;
+  const m = txt.match(/(-?\d{1,2}(?:\.\d+)?)\s*[,;\s/]+\s*(-?\d{1,3}(?:\.\d+)?)/);
+  if (!m) return null;
+  const lat = parseFloat(m[1]), lon = parseFloat(m[2]);
+  if (isNaN(lat) || isNaN(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return null;
+  return { lat, lon, formatted: `${lat.toFixed(6)}, ${lon.toFixed(6)}` };
+}
+
+function buildNavLinks(coordsStr, compact = false) {
+  if (!coordsStr) return '';
+  const clean = String(coordsStr).trim().replace(/\s+/g, '');
+  const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(clean)}`;
+  const wazeUrl = `https://waze.com/ul?ll=${encodeURIComponent(clean)}&navigate=yes`;
+  if (compact) return `<a href="${mapsUrl}" target="_blank" rel="noopener">🗺️ Maps</a> • <a href="${wazeUrl}" target="_blank" rel="noopener">🚙 Waze</a> <span>(${escapeHtml(coordsStr)})</span>`;
+  return `<a href="${mapsUrl}" target="_blank" rel="noopener" class="nav-pill-maps">🗺️ Maps</a><a href="${wazeUrl}" target="_blank" rel="noopener" class="nav-pill-waze">🚙 Waze</a>`;
+}
+
+function syncCoordsAndMapsLink() {
+  const coordsInputEl = document.getElementById('gpsCoords');
+  const gmapsLinkEl = document.getElementById('btnOpenGoogleMapsPin');
+  if (!coordsInputEl) return;
+  const parsed = parseCoordsFromAnyInput(coordsInputEl.value);
+  if (parsed) {
+    if (coordsInputEl.value !== parsed.formatted) coordsInputEl.value = parsed.formatted;
+    if (gmapsLinkEl) {
+      gmapsLinkEl.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(parsed.formatted)}`;
+      gmapsLinkEl.textContent = '🗺️ Ver no Google Maps';
+    }
+  } else if (gmapsLinkEl) {
+    const st = document.getElementById('streetName')?.value.trim() || '';
+    const ct = document.getElementById('cityName')?.value.trim() || 'Coroados';
+    gmapsLinkEl.href = st ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${st}, ${ct}, SP`)}` : 'https://www.google.com/maps';
+    gmapsLinkEl.textContent = '🗺️ Abrir Google Maps';
+  }
+}
+
+function extractBestAddressParts(nomAddr, photonProps) {
+  const n = nomAddr || {}, p = photonProps || {};
+  const road = n.road || n.pedestrian || n.street || n.path || n.footway || n.cycleway || p.street || (p.osm_key === 'highway' ? p.name : '') || '';
+  const houseNumber = n.house_number || p.housenumber || '';
+  const candidates = [n.neighbourhood, n.suburb, n.quarter, n.hamlet, n.village, n.allotments, n.residential, p.district, p.locality, p.suburb].filter(Boolean);
+  let chosenBairro = '';
+  for (const cand of candidates) {
+    const clean = String(cand).trim();
+    if (clean && clean.toLowerCase() !== road.toLowerCase() && clean.toLowerCase() !== 'centro') { chosenBairro = clean; break; }
+  }
+  if (!chosenBairro && candidates.some(c => String(c).trim().toLowerCase() === 'centro')) chosenBairro = 'Centro';
+  const cityResolved = String(n.city || n.town || n.municipality || p.city || '').trim();
+  const safeBairro = (chosenBairro && cityResolved && normalizeText(chosenBairro) === normalizeText(cityResolved)) ? '' : chosenBairro;
+  return { road: String(road).trim(), houseNumber: String(houseNumber).trim(), bairro: safeBairro, city: cityResolved };
+}
+
+function fetchWithTimeout(url, opts = {}, ms = 4500) {
+  const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), ms) : null;
+  return fetch(url, { ...opts, signal: ctrl ? ctrl.signal : undefined }).finally(() => { if (timer) clearTimeout(timer); });
+}
+
+async function resolveAddressFromCoords(latNum, lonNum, coordsStr, modeLabel, onAfterFill) {
+  const statusEl = document.getElementById('gpsStatus');
+  const rawBoxEl = document.getElementById('gpsRawBox');
+  const coordsInputEl = document.getElementById('gpsCoords');
+  const expectedCity = (document.getElementById('cityName')?.value || 'Coroados').trim();
+  const expectedCityNorm = normalizeText(expectedCity);
+
+  coordsInputEl.value = coordsStr;
+  coordsInputEl.dispatchEvent(new Event('input', { bubbles: true }));
+  statusEl.textContent = `✅ Coordenadas (${coordsStr}) obtidas via ${modeLabel}. Verificando rua em ${expectedCity}...`;
+
+  const lat = latNum.toFixed(6), lon = lonNum.toFixed(6);
+  let nomData = null, photonProps = null;
+  try {
+    const [nomRes, phoRes] = await Promise.allSettled([
+      fetchWithTimeout(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&addressdetails=1&zoom=18`, { headers: { 'Accept-Language': 'pt-BR' } }),
+      fetchWithTimeout(`https://photon.komoot.io/reverse?lat=${lat}&lon=${lon}`)
+    ]);
+    if (nomRes.status === 'fulfilled' && nomRes.value.ok) nomData = await nomRes.value.json();
+    if (phoRes.status === 'fulfilled' && phoRes.value.ok) { const j = await phoRes.value.json(); if (j?.features?.length) photonProps = j.features[0].properties || {}; }
+  } catch (e) {}
+
+  const extracted = extractBestAddressParts(nomData?.address || null, photonProps);
+  const detectedCityNorm = normalizeText(extracted.city || '');
+  const cityMatches = !detectedCityNorm || !expectedCityNorm || detectedCityNorm.includes(expectedCityNorm) || expectedCityNorm.includes(detectedCityNorm);
+  const learnedBairro = findLearnedNeighborhood(extracted.road, latNum, lonNum);
+
+  if (cityMatches && extracted.road) document.getElementById('streetName').value = extracted.road;
+  if (cityMatches && extracted.houseNumber && !document.getElementById('houseNumber').value) document.getElementById('houseNumber').value = extracted.houseNumber;
+
+  if (cityMatches && learnedBairro) { document.getElementById('neighborhoodName').value = learnedBairro; statusEl.textContent = `🧠 Bairro "${learnedBairro}" preenchido pela memória!`; }
+  else if (cityMatches && extracted.bairro) { document.getElementById('neighborhoodName').value = extracted.bairro; statusEl.textContent = `📍 Rua e bairro de ${expectedCity} preenchidos!`; }
+  else { statusEl.textContent = `📍 Coordenadas (${coordsStr}) gravadas!`; }
+
+  if (typeof onAfterFill === 'function') onAfterFill();
+  const rawParts = [`Coordenadas: ${coordsStr}`, extracted.city ? `Cidade: ${extracted.city}` : '', cityMatches && extracted.road ? `Rua: ${extracted.road}` : '', cityMatches && extracted.bairro ? `Bairro: ${extracted.bairro}` : ''].filter(Boolean);
+  if (rawParts.length) { rawBoxEl.style.display = 'block'; rawBoxEl.textContent = `🛰️ ${rawParts.join(' | ')}`; }
+}
+
+function captureGps(onAfterFill) {
+  const statusEl = document.getElementById('gpsStatus');
+  const rawBoxEl = document.getElementById('gpsRawBox');
+  statusEl.style.display = 'block'; rawBoxEl.style.display = 'none'; statusEl.textContent = '📡 Buscando sua localização GPS...';
+  if (!navigator.geolocation) { statusEl.textContent = '⚠️ GPS não disponível neste navegador.'; return; }
+  navigator.geolocation.getCurrentPosition(
+    async pos => resolveAddressFromCoords(pos.coords.latitude, pos.coords.longitude, `${pos.coords.latitude.toFixed(6)}, ${pos.coords.longitude.toFixed(6)}`, 'GPS', onAfterFill),
+    () => { statusEl.textContent = '⚠️ Sinal de GPS falhou ou sem permissão.'; },
+    { enableHighAccuracy: true, timeout: 9000, maximumAge: 0 }
+  );
+}
+
+async function geocodeTypedAddress(onAfterFill) {
+  const street = document.getElementById('streetName').value.trim();
+  const number = document.getElementById('houseNumber').value.trim();
+  const neighborhood = document.getElementById('neighborhoodName').value.trim();
+  const city = document.getElementById('cityName').value.trim() || 'Coroados';
+  const statusEl = document.getElementById('gpsStatus');
+  const rawBoxEl = document.getElementById('gpsRawBox');
+  if (!street && !neighborhood) { alert('Digite o nome da Rua / Avenida ou do Bairro para buscar.'); return; }
+
+  statusEl.style.display = 'block'; rawBoxEl.style.display = 'none'; statusEl.textContent = `🔍 Buscando em ${city}...`;
+  const variants = [street];
+  if (street && !/^(rua|av\.?|avenida)\b/i.test(street)) variants.push(`Rua ${street}`);
+
+  let foundLat = null, foundLon = null, extracted = null, matchedStreet = street;
+  for (const stCand of variants) {
+    const q = [number && stCand ? `${stCand}, ${number}` : stCand, neighborhood, city, 'SP', 'Brasil'].filter(Boolean).join(', ');
+    try {
+      const res = await fetchWithTimeout(`https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=3&q=${encodeURIComponent(q)}`, { headers: { 'Accept-Language': 'pt-BR' } }, 5000);
+      const list = res.ok ? await res.json() : [];
+      if (Array.isArray(list) && list.length) { foundLat = parseFloat(list[0].lat); foundLon = parseFloat(list[0].lon); extracted = extractBestAddressParts(list[0].address || null, null); matchedStreet = extracted?.road || stCand; break; }
+    } catch (e) {}
+  }
+
+  if (foundLat !== null && !isNaN(foundLat) && foundLon !== null && !isNaN(foundLon)) {
+    const coordsStr = `${foundLat.toFixed(6)}, ${foundLon.toFixed(6)}`;
+    const coordsInputEl = document.getElementById('gpsCoords');
+    coordsInputEl.value = coordsStr;
+    coordsInputEl.dispatchEvent(new Event('input', { bubbles: true }));
+    if (matchedStreet && (!street || street.length < matchedStreet.length)) document.getElementById('streetName').value = matchedStreet;
+    if (!neighborhood && extracted?.bairro && normalizeText(extracted.bairro) !== normalizeText(city)) document.getElementById('neighborhoodName').value = extracted.bairro;
+    if (typeof onAfterFill === 'function') onAfterFill();
+    statusEl.textContent = `✅ Encontrado: ${document.getElementById('streetName').value || 'Local'} (${coordsStr})`;
+    rawBoxEl.style.display = 'block'; rawBoxEl.textContent = `🗺️ Coords: ${coordsStr}`;
+    showToast('📍 Endereço e coordenadas atualizados!');
+  } else {
+    statusEl.textContent = `⚠️ Não achei "${street || neighborhood}" em ${city}.`;
+  }
+}
+
+
+return {MODULE_VERSION, getDistanceMeters, learnRegionNeighborhood, findLearnedNeighborhood, parseCoordsFromAnyInput, buildNavLinks, syncCoordsAndMapsLink, resolveAddressFromCoords, captureGps, geocodeTypedAddress};
+})();
+__m['icon-studio'] = (() => {
+const { showToast } = __m['storage'];
+// Uber da Filha - icon-studio.js - v2.38.0-cloud
+const MODULE_VERSION = '2.38.0-cloud';
+
+
+const CUSTOM_ICON_KEY = 'uber_filha_custom_icon_v1';
+let loadedImage = null;
+
+function drawRoundedRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function renderIconToCanvas(canvas, size, styleMode, zoomPct) {
+  const ctx = canvas.getContext('2d');
+  canvas.width = size;
+  canvas.height = size;
+  ctx.clearRect(0, 0, size, size);
+
+  const radius = Math.round(size * 0.21);
+  ctx.save();
+  drawRoundedRect(ctx, 0, 0, size, size, radius);
+  ctx.clip();
+
+  if (styleMode === 'polaroid-car') {
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(0, 0, size, size);
+  } else if (styleMode === 'full-bleed') {
+    ctx.fillStyle = '#065f46';
+    ctx.fillRect(0, 0, size, size);
+  } else {
+    const grad = ctx.createLinearGradient(0, 0, size, size);
+    grad.addColorStop(0, '#10b981');
+    grad.addColorStop(1, '#047857');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, size, size);
+  }
+
+  if (loadedImage) {
+    const pad = styleMode === 'rounded-badge' ? size * 0.08 : styleMode === 'polaroid-car' ? size * 0.1 : 0;
+    const boxW = size - pad * 2;
+    const boxH = size - pad * 2;
+    const zoom = Math.max(1, (Number(zoomPct) || 100) / 100);
+    const imgRatio = loadedImage.width / loadedImage.height;
+
+    let drawW = boxW;
+    let drawH = boxH;
+    if (imgRatio > 1) {
+      drawH = boxH;
+      drawW = boxH * imgRatio;
+    } else {
+      drawW = boxW;
+      drawH = boxW / imgRatio;
+    }
+    drawW *= zoom;
+    drawH *= zoom;
+
+    const dx = pad + (boxW - drawW) / 2;
+    const dy = pad + (boxH - drawH) / 2;
+
+    ctx.save();
+    if (styleMode !== 'full-bleed') {
+      drawRoundedRect(ctx, pad, pad, boxW, boxH, Math.round(size * 0.15));
+      ctx.clip();
+    }
+    ctx.drawImage(loadedImage, dx, dy, drawW, drawH);
+    ctx.restore();
+  } else {
+    ctx.fillStyle = '#022c22';
+    ctx.font = `bold ${Math.round(size * 0.46)}px sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('🚗', size / 2, size * 0.54);
+  }
+
+  const pillH = Math.round(size * 0.2);
+  const pillY = size - pillH - Math.round(size * 0.04);
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.82)';
+  drawRoundedRect(ctx, Math.round(size * 0.14), pillY, Math.round(size * 0.72), pillH, Math.round(pillH / 2));
+  ctx.fill();
+
+  ctx.fillStyle = '#6ee7b7';
+  ctx.font = `bold ${Math.round(size * 0.085)}px sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('🚗 UBER', size / 2, pillY + pillH / 2 + 1);
+
+  ctx.restore();
+}
+
+function setHeadIconLinks(dataUrl) {
+  if (!dataUrl) return;
+  let appleLink = document.querySelector('link[rel="apple-touch-icon"]');
+  if (!appleLink) {
+    appleLink = document.createElement('link');
+    appleLink.rel = 'apple-touch-icon';
+    document.head.appendChild(appleLink);
+  }
+  appleLink.href = dataUrl;
+
+  let favLink = document.querySelector('link[rel="icon"]');
+  if (!favLink) {
+    favLink = document.createElement('link');
+    favLink.rel = 'icon';
+    document.head.appendChild(favLink);
+  }
+  favLink.href = dataUrl;
+}
+
+function applySavedCustomIconToDom() {
+  const statusEl = document.getElementById('iconActiveStatus');
+  try {
+    const saved = JSON.parse(localStorage.getItem(CUSTOM_ICON_KEY) || 'null');
+    if (saved && saved.dataUrl512) {
+      setHeadIconLinks(saved.dataUrl512);
+      if (statusEl) statusEl.textContent = `Ícone ativo: personalizado (${saved.style || 'foto'})`;
+    } else if (statusEl) {
+      statusEl.textContent = 'Ícone atual: padrão embutido';
+    }
+  } catch (e) {
+    if (statusEl) statusEl.textContent = 'Ícone atual: padrão embutido';
+  }
+}
+
+function downloadCanvasPng(size, filename) {
+  const styleMode = document.getElementById('iconFrameStyle').value;
+  const zoomPct = document.getElementById('iconZoomRange').value;
+  const tempCanvas = document.createElement('canvas');
+  renderIconToCanvas(tempCanvas, size, styleMode, zoomPct);
+  const url = tempCanvas.toDataURL('image/png');
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  return url;
+}
+
+function refreshPreview() {
+  const canvas = document.getElementById('iconPreviewCanvas');
+  if (!canvas) return;
+  const styleMode = document.getElementById('iconFrameStyle').value;
+  const zoomPct = document.getElementById('iconZoomRange').value;
+  renderIconToCanvas(canvas, 256, styleMode, zoomPct);
+}
+
+function initIconStudio() {
+  const modal = document.getElementById('iconStudioModal');
+  const openBtn = document.getElementById('btnOpenIconStudio');
+  const closeBtn = document.getElementById('btnCloseIconStudio');
+  const fileInput = document.getElementById('iconPhotoInput');
+  const styleSelect = document.getElementById('iconFrameStyle');
+  const zoomInput = document.getElementById('iconZoomRange');
+  const applyBtn = document.getElementById('btnApplyIconToApp');
+  const dl192Btn = document.getElementById('btnDownloadIcon192');
+  const dl512Btn = document.getElementById('btnDownloadIcon512');
+  const resetBtn = document.getElementById('btnResetCustomIcon');
+
+  if (!modal || !openBtn) return;
+
+  openBtn.addEventListener('click', () => {
+    refreshPreview();
+    applySavedCustomIconToDom();
+    modal.classList.add('open');
+  });
+
+  closeBtn.addEventListener('click', () => modal.classList.remove('open'));
+
+  fileInput.addEventListener('change', () => {
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        loadedImage = img;
+        refreshPreview();
+        showToast('📸 Foto carregada no estúdio de ícone!');
+      };
+      img.src = String(reader.result || '');
+    };
+    reader.readAsDataURL(file);
+  });
+
+  styleSelect.addEventListener('change', refreshPreview);
+  zoomInput.addEventListener('input', refreshPreview);
+
+  applyBtn.addEventListener('click', () => {
+    const styleMode = styleSelect.value;
+    const zoomPct = zoomInput.value;
+    const c192 = document.createElement('canvas');
+    const c512 = document.createElement('canvas');
+    renderIconToCanvas(c192, 192, styleMode, zoomPct);
+    renderIconToCanvas(c512, 512, styleMode, zoomPct);
+    const dataUrl192 = c192.toDataURL('image/png');
+    const dataUrl512 = c512.toDataURL('image/png');
+    localStorage.setItem(CUSTOM_ICON_KEY, JSON.stringify({
+      style: styleMode,
+      zoom: zoomPct,
+      dataUrl192,
+      dataUrl512,
+      updatedAt: Date.now()
+    }));
+    setHeadIconLinks(dataUrl512);
+    applySavedCustomIconToDom();
+    showToast('✅ Ícone aplicado ao app!');
+  });
+
+  dl192Btn.addEventListener('click', () => {
+    downloadCanvasPng(192, 'icon-192.png');
+    showToast('⬇️ Baixado icon-192.png');
+  });
+
+  dl512Btn.addEventListener('click', () => {
+    downloadCanvasPng(512, 'icon-512.png');
+    showToast('⬇️ Baixado icon-512.png');
+  });
+
+  resetBtn.addEventListener('click', () => {
+    localStorage.removeItem(CUSTOM_ICON_KEY);
+    loadedImage = null;
+    fileInput.value = '';
+    refreshPreview();
+    applySavedCustomIconToDom();
+    showToast('🔄 Ícone padrão restaurado');
+  });
+}
+
+
+return {MODULE_VERSION, applySavedCustomIconToDom, initIconStudio};
+})();
+__m['modals'] = (() => {
+const {
+  state,
+  saveData,
+  buildFullAddress,
+  parseAddressParts,
+  formatMoney,
+  escapeHtml,
+  showToast
+} = __m['storage'];
+const { getLedgerForDate, getOriginKey, setClosingRecordForDateAndOrigin } = __m['ledger'];
+const { captureGps, geocodeTypedAddress, learnRegionNeighborhood } = __m['geo'];
+const { applySavedCustomIconToDom } = __m['icon-studio'];
+// Uber da Filha - modals.js - v2.38.0-cloud
+const MODULE_VERSION = '2.38.0-cloud';
+
+
+let callbacks = { goHome: () => {}, renderDayRides: () => {}, renderSavedContacts: () => {} };
+function setModalCallbacks(cbs) { callbacks = { ...callbacks, ...cbs }; }
+
+function normalizeText(val) {
+  return String(val || '')
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
+
+function getCurrentTimeStr() {
+  const now = new Date();
+  return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+}
+
+function formatDateBR(isoDate) {
+  const parts = String(isoDate || '').split('-');
+  if (parts.length !== 3) return isoDate || '';
+  return `${parts[2]}/${parts[1]}/${parts[0]}`;
+}
+
+function setMoneyInputFromNumber(input, value) {
+  if (!input) return;
+  const num = Number(value || 0);
+  input.value = num.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  input.dispatchEvent(new Event('moneychange', { bubbles: true }));
+}
+
+function getNumberFromMoneyInput(input) {
+  if (!input) return 0;
+  const cleaned = String(input.value || '').replace(/\./g, '').replace(',', '.').replace(/[^\d.-]/g, '');
+  const num = Number(cleaned);
+  return Number.isFinite(num) ? num : 0;
+}
+
+function ensureStateCollections() {
+  if (!Array.isArray(state.savedOrigins)) state.savedOrigins = ['Letícia'];
+  if (!Array.isArray(state.regionMemory)) state.regionMemory = [];
+  if (!state.openingOverrides || typeof state.openingOverrides !== 'object') state.openingOverrides = {};
+  if (!state.closings || typeof state.closings !== 'object') state.closings = {};
+  if (!Array.isArray(state.rides)) state.rides = [];
+  if (!Array.isArray(state.payments)) state.payments = [];
+  if (!Array.isArray(state.contacts)) state.contacts = [];
+}
+
+function registerOriginName(name) {
+  ensureStateCollections();
+  const clean = String(name || 'Letícia').trim() || 'Letícia';
+  if (!state.savedOrigins.some(o => normalizeText(o) === normalizeText(clean))) {
+    state.savedOrigins.push(clean);
+  }
+  return clean;
+}
+
+function populateRideOriginDropdown(selectedValue = null) {
+  ensureStateCollections();
+  if (!state.savedOrigins.some(o => normalizeText(o) === 'leticia')) state.savedOrigins.unshift('Letícia');
+  [...state.rides, ...state.contacts].forEach(item => {
+    const o = String(item.origin || '').trim();
+    if (o && !state.savedOrigins.some(existing => normalizeText(existing) === normalizeText(o))) state.savedOrigins.push(o);
+  });
+
+  const sel = document.getElementById('rideOriginSelect');
+  const customInput = document.getElementById('rideOrigin');
+  const newRow = document.getElementById('newOriginRow');
+  if (!sel || !customInput || !newRow) return;
+
+  sel.innerHTML = state.savedOrigins.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('') + `<option value="__NEW__">+ Nova pessoa / origem...</option>`;
+  const target = selectedValue || 'Letícia';
+  const matchedOption = Array.from(sel.options).find(opt => normalizeText(opt.value) === normalizeText(target));
+  if (matchedOption) { sel.value = matchedOption.value; customInput.value = matchedOption.value; newRow.classList.add('hidden'); }
+  else { sel.value = '__NEW__'; customInput.value = target; newRow.classList.remove('hidden'); }
+
+  const homeSel = document.getElementById('homeOriginSelect');
+  if (homeSel) {
+    const prevHome = state.selectedCashOrigin || 'Letícia';
+    homeSel.innerHTML = state.savedOrigins.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
+    const matchedHome = Array.from(homeSel.options).find(opt => normalizeText(opt.value) === normalizeText(prevHome));
+    homeSel.value = matchedHome ? matchedHome.value : 'Letícia';
+    state.selectedCashOrigin = homeSel.value;
+  }
+}
+
+function getAllOriginsList() { populateRideOriginDropdown(); return state.savedOrigins.slice(); }
+
+function syncBairroDropdownCheckboxes() {
+  const menu = document.getElementById('bairroDropdownMenu');
+  const labelEl = document.getElementById('bairroDropdownLabel');
+  const inputVal = normalizeText(document.getElementById('neighborhoodName')?.value || '');
+  if (!menu) return;
+  let matchedName = '';
+  menu.querySelectorAll('input[type="checkbox"][data-bairro-opt]').forEach(chk => {
+    const optVal = chk.getAttribute('data-bairro-opt') || '';
+    const isMatch = inputVal && normalizeText(optVal) === inputVal;
+    chk.checked = isMatch;
+    if (isMatch) matchedName = optVal;
+  });
+  if (labelEl) {
+    const total = menu.querySelectorAll('input[type="checkbox"][data-bairro-opt]').length;
+    labelEl.textContent = matchedName
+      ? `✅ Bairro selecionado: ${matchedName}`
+      : total > 0
+        ? `📋 Bairros (${total}) — selecione ou cadastre aqui`
+        : '📋 Bairros — toque para cadastrar o primeiro';
+  }
+}
+
+function renderBairroChips() {
+  ensureStateCollections();
+  const wrap = document.getElementById('bairroDropdownWrap');
+  const menu = document.getElementById('bairroDropdownMenu');
+  const itemsEl = document.getElementById('bairroDropdownItems');
+  if (!wrap || !menu || !itemsEl) return;
+
+  const cityCurrentNorm = normalizeText(document.getElementById('cityName')?.value || 'Coroados');
+  const excluded = new Set(['coroados', 'centro', 'nao informado', 'não informado', cityCurrentNorm]);
+  const bairrosMap = new Map();
+  const addIfValid = val => {
+    const clean = String(val || '').trim();
+    if (!clean) return;
+    const n = normalizeText(clean);
+    if (!excluded.has(n) && !bairrosMap.has(n)) bairrosMap.set(n, clean);
+  };
+  state.regionMemory.forEach(m => {
+    if (!m.cityKey || m.cityKey === cityCurrentNorm) addIfValid(m.neighborhood);
+  });
+  [...state.contacts, ...state.rides].forEach(item => {
+    const itemCityNorm = normalizeText(item.city || 'Coroados');
+    if (itemCityNorm === cityCurrentNorm) addIfValid(parseAddressParts(item).neighborhood);
+  });
+  const list = Array.from(bairrosMap.values()).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+
+  wrap.classList.remove('hidden');
+
+  if (!list.length) {
+    itemsEl.innerHTML = `<div class="bairro-dropdown-item" style="color:#94a3b8;cursor:default;">Nenhum bairro salvo ainda. Digite acima e toque em <strong>Gravar ✓</strong>.</div>`;
+  } else {
+    itemsEl.innerHTML = list.map(b => `<label class="bairro-dropdown-item"><input type="checkbox" data-bairro-opt="${escapeHtml(b)}"><span>${escapeHtml(b)}</span></label>`).join('');
+    itemsEl.querySelectorAll('input[type="checkbox"][data-bairro-opt]').forEach(chk => {
+      chk.addEventListener('change', () => {
+        const chosen = chk.getAttribute('data-bairro-opt') || '';
+        const neighInput = document.getElementById('neighborhoodName');
+        if (chk.checked) {
+          neighInput.value = chosen;
+          itemsEl.querySelectorAll('input[type="checkbox"][data-bairro-opt]').forEach(other => { if (other !== chk) other.checked = false; });
+          menu.classList.remove('open');
+        } else if (normalizeText(neighInput.value) === normalizeText(chosen)) {
+          neighInput.value = '';
+        }
+        syncBairroDropdownCheckboxes();
+      });
+    });
+  }
+
+  const quickInput = document.getElementById('quickNeighborhoodInput');
+  const quickBtn = document.getElementById('btnQuickSaveNeighborhood');
+  if (quickBtn && quickInput && !quickBtn.dataset.bound) {
+    quickBtn.dataset.bound = '1';
+    quickBtn.addEventListener('click', () => {
+      const raw = (quickInput.value || '').trim();
+      if (!raw) return;
+      const existing = state.regionMemory.find(m => normalizeText(m.neighborhood) === normalizeText(raw));
+      const finalName = existing ? existing.neighborhood : raw;
+      if (!existing) {
+        learnRegionNeighborhood(document.getElementById('streetName')?.value || '', document.getElementById('gpsCoords')?.value || '', finalName, document.getElementById('cityName')?.value || 'Coroados');
+        saveData('Bairro salvo');
+      }
+      const neighInput = document.getElementById('neighborhoodName');
+      neighInput.value = finalName;
+      quickInput.value = '';
+      menu.classList.remove('open');
+      renderBairroChips();
+      syncBairroDropdownCheckboxes();
+      showToast(`✅ Bairro "${finalName}" gravado e marcado!`);
+    });
+  }
+
+  const datalistEl = document.getElementById('neighborhoodDatalist');
+  if (datalistEl) datalistEl.innerHTML = list.map(b => `<option value="${escapeHtml(b)}"></option>`).join('');
+  syncBairroDropdownCheckboxes();
+}
+
+function syncClientDropdownCheckboxes() {
+  const menu = document.getElementById('clientDropdownMenu');
+  const labelEl = document.getElementById('clientDropdownLabel');
+  const inputVal = normalizeText(document.getElementById('personName')?.value || '');
+  if (!menu) return;
+  let matchedName = '';
+  menu.querySelectorAll('input[type="checkbox"][data-client-opt]').forEach(chk => {
+    const optVal = chk.getAttribute('data-client-opt') || '';
+    const isMatch = inputVal && normalizeText(optVal) === inputVal;
+    chk.checked = isMatch;
+    if (isMatch) matchedName = optVal;
+  });
+  if (labelEl) {
+    const total = menu.querySelectorAll('input[type="checkbox"][data-client-opt]').length;
+    labelEl.textContent = matchedName ? `✅ Cliente/Destino marcado: ${matchedName}` : `📋 Clientes / Destinos gravados (${total}) — toque para marcar`;
+  }
+}
+
+function renderClientDropdown() {
+  ensureStateCollections();
+  const wrap = document.getElementById('clientDropdownWrap');
+  const menu = document.getElementById('clientDropdownMenu');
+  if (!wrap || !menu) return;
+  const clientsMap = new Map();
+  [...state.contacts, ...state.rides].forEach(item => {
+    const cleanName = String(item?.name || '').trim();
+    if (!cleanName || item.isCredit || item.isDebit) return;
+    const key = normalizeText(cleanName);
+    const parts = parseAddressParts(item);
+    const addrText = item.address || buildFullAddress(parts.street, parts.number, parts.neighborhood);
+    if (!clientsMap.has(key)) clientsMap.set(key, { name: cleanName, ...parts, address: addrText, city: item.city || 'Coroados', price: Number(item.price || 0), coords: item.coords || '' });
+  });
+  const list = Array.from(clientsMap.values()).sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+  if (!list.length) { wrap.classList.add('hidden'); menu.innerHTML = ''; return; }
+  wrap.classList.remove('hidden'); menu.classList.remove('open');
+  menu.innerHTML = list.map((item, idx) => `<label class="bairro-dropdown-item"><input type="checkbox" data-client-opt="${escapeHtml(item.name)}" data-client-idx="${idx}"><span><strong>${escapeHtml(item.name)}</strong> ${item.price > 0 ? `<span class="accent-green">(${formatMoney(item.price)})</span>` : ''}<br><small>${escapeHtml(item.address || 'Sem endereço detalhado')}</small></span></label>`).join('');
+  menu.querySelectorAll('input[type="checkbox"][data-client-opt]').forEach(chk => {
+    chk.addEventListener('change', () => {
+      const idx = parseInt(chk.getAttribute('data-client-idx') || '-1', 10);
+      const chosenRec = list[idx];
+      if (chk.checked && chosenRec) {
+        const parts = parseAddressParts(chosenRec);
+        document.getElementById('personName').value = chosenRec.name || '';
+        document.getElementById('streetName').value = parts.street || '';
+        document.getElementById('houseNumber').value = parts.number || '';
+        document.getElementById('neighborhoodName').value = parts.neighborhood || '';
+        if (chosenRec.city) document.getElementById('cityName').value = chosenRec.city;
+        if (chosenRec.price > 0) setMoneyInputFromNumber(document.getElementById('ridePrice'), chosenRec.price);
+        if (chosenRec.coords) { const coordsEl = document.getElementById('gpsCoords'); coordsEl.value = chosenRec.coords; coordsEl.dispatchEvent(new Event('input', { bubbles: true })); }
+        menu.classList.remove('open');
+        syncBairroDropdownCheckboxes();
+        syncClientDropdownCheckboxes();
+        showToast(`✅ ${chosenRec.name} preenchido!`);
+      }
+    });
+  });
+  const datalistEl = document.getElementById('clientDatalist');
+  if (datalistEl) datalistEl.innerHTML = list.map(item => `<option value="${escapeHtml(item.name)}"></option>`).join('');
+  syncClientDropdownCheckboxes();
+}
+
+function openRideModal(prefill = null, editMode = false) {
+  const isEditContact = editMode === true || editMode === 'contact';
+  const isEditRide = editMode === 'ride';
+  state.editingContactId = isEditContact && prefill?.id ? prefill.id : null;
+  state.editingRideId = isEditRide && prefill?.id ? prefill.id : null;
+
+  document.querySelector('#rideModal .modal-title').textContent = state.editingContactId ? 'Editar Destino Salvo' : state.editingRideId ? 'Editar Corrida do Dia' : 'Nova Corrida';
+  document.getElementById('btnSaveAndReturn').textContent = state.editingContactId ? '💾 Salvar Alteração do Destino' : state.editingRideId ? '💾 Salvar Alteração da Corrida' : '💾 Salvar e Voltar ao Início';
+  document.getElementById('btnSaveAndAnother').classList.toggle('hidden', !!(state.editingContactId || state.editingRideId));
+
+  document.getElementById('rideForm').reset();
+  const typeSel = document.getElementById('rideTypeSelect');
+  if (typeSel) {
+    typeSel.value = prefill?.isCourtesy ? 'courtesy' : prefill?.isSpot ? 'spot' : 'normal';
+    typeSel.dispatchEvent(new Event('change'));
+  }
+  document.getElementById('gpsStatus').style.display = 'none';
+  document.getElementById('gpsRawBox').style.display = 'none';
+  document.getElementById('nameSuggestions').style.display = 'none';
+  setMoneyInputFromNumber(document.getElementById('ridePrice'), 0);
+  document.getElementById('cityName').value = prefill?.city || 'Coroados';
+  populateRideOriginDropdown(prefill?.origin || 'Letícia');
+
+  if (prefill) {
+    const parts = parseAddressParts(prefill);
+    document.getElementById('personName').value = prefill.name || '';
+    document.getElementById('streetName').value = parts.street;
+    document.getElementById('houseNumber').value = parts.number;
+    document.getElementById('neighborhoodName').value = parts.neighborhood;
+    setMoneyInputFromNumber(document.getElementById('ridePrice'), prefill.price || 0);
+    document.getElementById('gpsCoords').value = prefill.coords || '';
+  }
+  renderBairroChips();
+  renderClientDropdown();
+  document.getElementById('rideModal').classList.add('open');
+}
+
+function saveRideRecord(keepOpenForNext = false) {
+  ensureStateCollections();
+  const originSel = document.getElementById('rideOriginSelect');
+  const originCustom = document.getElementById('rideOrigin').value.trim();
+  const origin = registerOriginName((originSel.value && originSel.value !== '__NEW__' ? originSel.value : originCustom) || 'Letícia');
+  const name = document.getElementById('personName').value.trim();
+  const street = document.getElementById('streetName').value.trim();
+  const number = document.getElementById('houseNumber').value.trim();
+  const neighborhood = document.getElementById('neighborhoodName').value.trim();
+  const city = document.getElementById('cityName')?.value.trim() || 'Coroados';
+  const price = getNumberFromMoneyInput(document.getElementById('ridePrice'));
+  const coords = document.getElementById('gpsCoords').value.trim();
+  const rideType = document.getElementById('rideTypeSelect')?.value || 'normal';
+  const isCreditMode = false;
+  const isDebitMode = false;
+  const isSpotMode = rideType === 'spot';
+  const isCourtesyMode = rideType === 'courtesy';
+  const finalPrice = isCourtesyMode ? 0 : price;
+
+  const spotIdx = [...state.contacts, ...state.rides].filter(x => /^corrida\s+\d+/i.test(String(x.name || '').trim())).length + 1;
+  const finalName = name || (isSpotMode ? `Corrida ${spotIdx}` : '');
+  const finalStreet = street || (isCourtesyMode ? 'Carona / Cortesia' : isSpotMode ? (coords ? `Ponto GPS (${coords})` : 'Local gravado sem rua') : 'Ajuste / Retorno sem endereço marcado');
+  const finalNeighborhood = neighborhood || (isCourtesyMode ? 'Grátis (não soma no caixa)' : isSpotMode ? 'Ponto particular' : 'Lançamento avulso');
+
+  if (!finalName) return alert('Preencha um nome ou identificação (ex: Corrida 1).');
+  if (!isSpotMode && !isCourtesyMode && price <= 0) return alert('Preencha o valor (ou marque "Cortesia / Carona" ou "Ponto / Corrida Particular").');
+  if (!isSpotMode && !isCourtesyMode && (!street || !neighborhood)) return alert('Preencha a rua e o bairro/residencial.');
+
+  const address = buildFullAddress(isSpotMode || isCourtesyMode ? finalStreet : street, number, isSpotMode || isCourtesyMode ? finalNeighborhood : neighborhood);
+  learnRegionNeighborhood(street, coords, neighborhood, city);
+
+  if (state.editingContactId) {
+    const idx = state.contacts.findIndex(c => c.id === state.editingContactId);
+    if (idx >= 0) state.contacts[idx] = { ...state.contacts[idx], origin, name, street: finalStreet, number, neighborhood: finalNeighborhood, city, address, price, coords };
+    state.editingContactId = null; saveData('Destino editado'); callbacks.renderSavedContacts(); callbacks.goHome(); document.getElementById('tabSaved').click(); showToast('✅ Destino salvo atualizado!'); return;
+  }
+  if (state.editingRideId) {
+    const idx = state.rides.findIndex(r => r.id === state.editingRideId);
+    if (idx >= 0) state.rides[idx] = { ...state.rides[idx], origin, name, street: finalStreet, number, neighborhood: finalNeighborhood, city, address, price: finalPrice, coords, isCredit: isCreditMode, isDebit: isDebitMode, isSpot: isSpotMode, isCourtesy: isCourtesyMode };
+    state.editingRideId = null; saveData('Corrida editada'); callbacks.goHome(); showToast('✅ Corrida do dia atualizada!'); return;
+  }
+
+  state.rides.unshift({ id: `ride_${Date.now()}`, date: state.currentDate, time: getCurrentTimeStr(), origin, name: finalName, street: isCourtesyMode ? finalStreet : street, number, neighborhood: isCourtesyMode ? finalNeighborhood : neighborhood, city, address, price: finalPrice, coords, isCredit: isCreditMode, isDebit: isDebitMode, isSpot: isSpotMode, isCourtesy: isCourtesyMode });
+  if (!isCourtesyMode) {
+    const existingIdx = state.contacts.findIndex(c => c.name.toLowerCase() === finalName.toLowerCase());
+    const payload = { origin, name: finalName, isSpot: isSpotMode, street: isSpotMode ? finalStreet : street, number, neighborhood: isSpotMode ? finalNeighborhood : neighborhood, city, address, price, coords };
+    if (existingIdx >= 0) state.contacts[existingIdx] = { ...state.contacts[existingIdx], ...payload, coords: coords || state.contacts[existingIdx].coords };
+    else state.contacts.unshift({ id: `cnt_${Date.now()}`, ...payload });
+  }
+  state.selectedCashOrigin = origin; saveData('Nova corrida'); callbacks.renderSavedContacts();
+
+  if (keepOpenForNext) {
+    document.getElementById('rideForm').reset(); document.getElementById('cityName').value = 'Coroados'; populateRideOriginDropdown(origin); setMoneyInputFromNumber(document.getElementById('ridePrice'), 0); callbacks.renderDayRides(); showToast('✅ Corrida salva! Pode lançar a próxima.');
+  } else {
+    callbacks.goHome(); showToast('✅ Corrida salva! De volta à página inicial.');
+  }
+}
+
+function updateCashModalPreview(closingTimeOverride = null) {
+  const ledger = getLedgerForDate(state.currentDate);
+  const paid = getNumberFromMoneyInput(document.getElementById('paymentInput'));
+  const nextBalance = ledger.totalDue - paid;
+  const hasCreditEntry = ledger.dayRides.some(r => !!r.isCredit);
+  const hora = closingTimeOverride || ledger.closedAtTime || getCurrentTimeStr();
+  const bannerEl = document.getElementById('closingPreviewBanner');
+  bannerEl.className = 'result-banner';
+  let statusLine = '';
+  if (Math.abs(nextBalance) < 0.005) { bannerEl.classList.add('result-zero'); bannerEl.textContent = '✅ Tudo quitado!'; statusLine = '✅ *Saldo final:* R$ 0,00'; }
+  else if (nextBalance > 0 && hasCreditEntry) { bannerEl.classList.add('result-zero'); bannerEl.textContent = `ℹ️ Crédito registrado (${formatMoney(nextBalance)}).`; statusLine = `ℹ️ *Diferença:* ${formatMoney(nextBalance)}`; }
+  else if (nextBalance > 0) { bannerEl.classList.add('result-debt'); bannerEl.textContent = `⚠️ Fica devendo ${formatMoney(nextBalance)}.`; statusLine = `⚠️ *Saldo devedor:* ${formatMoney(nextBalance)}`; }
+  else { bannerEl.classList.add('result-credit'); bannerEl.textContent = `💙 Pagou ${formatMoney(nextBalance)} a mais!`; statusLine = `💙 *Crédito positivo:* ${formatMoney(nextBalance)}`; }
+
+  let text = `🚗 *Fechamento de Caixa - ${formatDateBR(state.currentDate)} às ${hora}*\n\n`;
+  text += ledger.openingBalance > 0.005 ? `📌 *Abertura (devedor):* ${formatMoney(ledger.openingBalance)}\n` : ledger.openingBalance < -0.005 ? `📌 *Abertura (crédito):* -${formatMoney(ledger.openingBalance)}\n` : '📌 *Abertura:* R$ 0,00\n';
+  text += '\n*Corridas do dia:*\n';
+  if (!ledger.dayRides.length) text += '• Nenhuma corrida hoje.\n';
+  else ledger.dayRides.slice().reverse().forEach((r, i) => {
+    const addr = r.address || buildFullAddress(r.street, r.number, r.neighborhood);
+    text += `${i + 1}. *${r.name}* (${r.time || ''}) - ${formatMoney(r.price)}\n   📍 ${addr}\n`;
+  });
+  text += `\n--------------------------\n📊 *Corridas:* ${formatMoney(ledger.ridesTotal)}\n💰 *Total:* ${formatMoney(ledger.totalDue)}\n💵 *Pago:* ${formatMoney(paid)}\n${statusLine}`;
+  document.getElementById('cashSummaryText').value = text;
+  document.getElementById('btnShareWhatsApp').href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+}
+
+function openCashModal() {
+  const ledger = getLedgerForDate(state.currentDate);
+  document.getElementById('cashModalDateTitle').textContent = formatDateBR(state.currentDate);
+  const openEl = document.getElementById('modalOpeningBalance');
+  if (ledger.openingBalance > 0.005) { openEl.textContent = `+ ${formatMoney(ledger.openingBalance)} (Devedor)`; openEl.style.color = '#fca5a5'; }
+  else if (ledger.openingBalance < -0.005) { openEl.textContent = `- ${formatMoney(ledger.openingBalance)} (Crédito dela)`; openEl.style.color = '#93c5fd'; }
+  else { openEl.textContent = 'R$ 0,00'; openEl.style.color = '#f8fafc'; }
+  document.getElementById('modalDayRidesTotal').textContent = formatMoney(ledger.ridesTotal);
+  const dueLabelEl = document.getElementById('modalDueLabel'), dueValEl = document.getElementById('modalDueValue');
+  if (ledger.totalDue >= 0) { dueLabelEl.textContent = 'Total a receber hoje:'; dueValEl.textContent = formatMoney(ledger.totalDue); dueValEl.style.color = '#10b981'; }
+  else { dueLabelEl.textContent = 'Ela já tem crédito de:'; dueValEl.textContent = formatMoney(ledger.totalDue); dueValEl.style.color = '#60a5fa'; }
+  setMoneyInputFromNumber(document.getElementById('paymentInput'), ledger.isClosed ? ledger.paid : Math.max(0, ledger.totalDue));
+  const reopenBtn = document.getElementById('btnReopenCashClosing');
+  if (reopenBtn) reopenBtn.classList.toggle('hidden', !ledger.isClosed);
+  updateCashModalPreview();
+  document.getElementById('cashModal').classList.add('open');
+}
+
+function openEditOpeningModal() {
+  const ledger = getLedgerForDate(state.currentDate);
+  document.getElementById('editOpeningOriginLabel').textContent = state.selectedCashOrigin || 'Letícia';
+  document.getElementById('editOpeningDateLabel').textContent = formatDateBR(state.currentDate);
+  document.getElementById('editOpeningType').value = ledger.openingBalance < -0.005 ? 'credit' : 'debt';
+  setMoneyInputFromNumber(document.getElementById('editOpeningAmount'), Math.abs(ledger.openingBalance));
+  document.getElementById('editOpeningModal').classList.add('open');
+}
+
+function openReconcileModal() {
+  const activeOrigin = state.selectedCashOrigin || 'Letícia';
+  const activeOriginKey = getOriginKey(activeOrigin);
+  const originRides = state.rides.filter(r => getOriginKey(r.origin || 'Letícia') === activeOriginKey);
+  const ridesSum = originRides.reduce((acc, r) => acc + Number(r.price || 0), 0);
+  let paidSum = 0;
+  Object.keys(state.closings || {}).forEach(d => { const rec = state.closings[d]?.byOrigin?.[activeOriginKey]; if (rec) paidSum += Number(rec.paid || 0); });
+  const ledger = getLedgerForDate(state.currentDate, activeOrigin);
+  const currentBal = ledger.isClosed ? ledger.closingBalance : ledger.totalDue;
+
+  document.getElementById('reconcileDiagnosticBox').innerHTML = `<div class="diag-title">🔎 Diagnóstico</div><div class="diag-body">• <strong>Origem:</strong> ${escapeHtml(activeOrigin)} (${originRides.length} corridas)<br>• <strong>Outras origens:</strong> ${state.rides.length - originRides.length} corridas</div>`;
+  document.getElementById('recOriginName').textContent = activeOrigin;
+  document.getElementById('recRidesSum').textContent = formatMoney(ridesSum);
+  document.getElementById('recPaidSum').textContent = formatMoney(paidSum);
+  document.getElementById('recCurrentBalance').textContent = (currentBal < -0.005 ? '+ ' : '') + formatMoney(currentBal);
+  setMoneyInputFromNumber(document.getElementById('recExtraPayment'), 0);
+  updateReconcileSimulation();
+  document.getElementById('reconcileModal').classList.add('open');
+}
+
+function updateReconcileSimulation() {
+  const activeOrigin = state.selectedCashOrigin || 'Letícia';
+  const ledger = getLedgerForDate(state.currentDate, activeOrigin);
+  const diff = (ledger.isClosed ? ledger.closingBalance : ledger.totalDue) - getNumberFromMoneyInput(document.getElementById('recExtraPayment'));
+  const banner = document.getElementById('recSimulationBanner');
+  banner.className = 'result-banner';
+  if (Math.abs(diff) < 0.005) { banner.classList.add('result-zero'); banner.textContent = '✅ Bateu certinho!'; }
+  else if (diff < 0) { banner.classList.add('result-credit'); banner.textContent = `💙 Sobrando ${formatMoney(diff)}.`; }
+  else { banner.classList.add('result-debt'); banner.textContent = `⚠️ Faltam ${formatMoney(diff)}.`; }
+}
+
+function renderPaymentModalDayList() {
+  const listEl = document.getElementById('payModalDayList');
+  if (!listEl) return;
+  const dateVal = document.getElementById('payModalDate')?.value || state.currentDate;
+  const activeOrigin = state.selectedCashOrigin || 'Letícia';
+  const ledger = getLedgerForDate(dateVal, activeOrigin);
+  if (!ledger.dayPayments || !ledger.dayPayments.length) {
+    listEl.innerHTML = '<div class="empty-state" style="padding:14px;">Nenhum pagamento avulso nesta data.</div>';
+    return;
+  }
+  listEl.innerHTML = ledger.dayPayments.map(p => `
+    <div class="mini-payment-row">
+      <div>
+        <strong>${escapeHtml(p.method || 'Pix')}</strong> • ${formatDateBR(p.date)} ${escapeHtml(p.time || '')}
+        ${p.note ? `<br><small style="color:#94a3b8;">${escapeHtml(p.note)}</small>` : ''}
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <strong style="color:#60a5fa;">${formatMoney(p.amount)}</strong>
+        <button type="button" class="btn-danger-sm" data-del-pay-modal="${p.id}">Excluir</button>
+      </div>
+    </div>
+  `).join('');
+  listEl.querySelectorAll('[data-del-pay-modal]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-del-pay-modal');
+      if (confirm('Remover este pagamento avulso?')) {
+        state.payments = (state.payments || []).filter(x => x.id !== id);
+        saveData('Pagamento excluído');
+        callbacks.renderDayRides();
+        updatePaymentModalPreview();
+        renderPaymentModalDayList();
+        showToast('Pagamento removido');
+      }
+    });
+  });
+}
+
+function updatePaymentModalPreview() {
+  const dateVal = document.getElementById('payModalDate')?.value || state.currentDate;
+  const activeOrigin = state.selectedCashOrigin || 'Letícia';
+  const ledger = getLedgerForDate(dateVal, activeOrigin);
+  const currentDue = ledger.isClosed ? ledger.closingBalance : ledger.totalDue;
+  const dueEl = document.getElementById('payModalCurrentDue');
+  if (dueEl) {
+    dueEl.textContent = currentDue < -0.005 ? `+ ${formatMoney(currentDue)} (Crédito)` : formatMoney(currentDue);
+    dueEl.style.color = currentDue < -0.005 ? '#60a5fa' : '#10b981';
+  }
+  const isReimb = (document.getElementById('payModalKind')?.value || 'payment') === 'reimbursement';
+  const amount = getNumberFromMoneyInput(document.getElementById('payModalAmount'));
+  const nextBal = isReimb ? currentDue + amount : currentDue - amount;
+  const banner = document.getElementById('payModalPreviewBanner');
+  if (!banner) return;
+  banner.className = 'result-banner';
+  if (amount <= 0) {
+    banner.classList.add('result-zero');
+    banner.textContent = isReimb ? 'Digite o valor da despesa/reembolso (só números).' : 'Digite o valor pago (só números, sem vírgula).';
+  } else if (Math.abs(nextBal) < 0.005) {
+    banner.classList.add('result-zero');
+    banner.textContent = '✅ Após lançar, o saldo fica zerado (caixa continua aberto).';
+  } else if (nextBal > 0) {
+    banner.classList.add('result-debt');
+    banner.textContent = isReimb
+      ? `📌 Com este reembolso, o total a receber sobe para ${formatMoney(nextBal)}.`
+      : `📌 Ainda restarão ${formatMoney(nextBal)} em aberto (caixa continua aberto).`;
+  } else {
+    banner.classList.add('result-credit');
+    banner.textContent = `💙 Sobrará crédito de ${formatMoney(nextBal)} a favor dela (caixa continua aberto).`;
+  }
+}
+
+function openPaymentModal(kind = 'payment') {
+  const isReimb = kind === 'reimbursement';
+  const activeOrigin = state.selectedCashOrigin || 'Letícia';
+  const kindEl = document.getElementById('payModalKind');
+  if (kindEl) kindEl.value = isReimb ? 'reimbursement' : 'payment';
+  const titleEl = document.getElementById('payModalTitle');
+  if (titleEl) titleEl.textContent = isReimb ? '💸 Lançar Reembolso / Despesa' : '💵 Lançar Pagamento Recebido';
+  const submitBtn = document.getElementById('btnSaveStandalonePayment');
+  if (submitBtn) submitBtn.textContent = isReimb ? '✅ Registrar Reembolso (Soma no Caixa)' : '✅ Registrar Pagamento (Abate do Caixa)';
+  document.getElementById('payModalOriginLabel').textContent = activeOrigin;
+  document.getElementById('payModalDate').value = state.currentDate;
+  document.getElementById('payModalTime').value = getCurrentTimeStr();
+  document.getElementById('payModalMethod').value = isReimb ? 'Dinheiro' : 'Pix';
+  const noteEl = document.getElementById('payModalNote');
+  if (noteEl) {
+    noteEl.value = '';
+    noteEl.placeholder = isReimb ? 'Ex: Ração dos cachorros...' : 'Ex: Pagamento da corrida da manhã...';
+  }
+  setMoneyInputFromNumber(document.getElementById('payModalAmount'), 0);
+  updatePaymentModalPreview();
+  renderPaymentModalDayList();
+  document.getElementById('paymentModal').classList.add('open');
+}
+
+function saveStandalonePayment(e) {
+  e.preventDefault();
+  const origin = state.selectedCashOrigin || 'Letícia';
+  const date = document.getElementById('payModalDate').value || state.currentDate;
+  const time = document.getElementById('payModalTime').value || getCurrentTimeStr();
+  const method = document.getElementById('payModalMethod').value || 'Pix';
+  const amount = getNumberFromMoneyInput(document.getElementById('payModalAmount'));
+  const note = document.getElementById('payModalNote').value.trim();
+
+  if (amount <= 0) {
+    alert('Digite um valor de pagamento maior que R$ 0,00.');
+    return;
+  }
+
+  state.payments = state.payments || [];
+  const kind = (document.getElementById('payModalKind')?.value || 'payment') === 'reimbursement' ? 'reimbursement' : 'payment';
+  state.payments.unshift({ id: `pay_${Date.now()}`, kind, origin, date, time, method, amount, note });
+  saveData(kind === 'reimbursement' ? `Reembolso / Despesa (${method})` : `Pagamento avulso (${method})`);
+  callbacks.renderDayRides();
+  setMoneyInputFromNumber(document.getElementById('payModalAmount'), 0);
+  document.getElementById('payModalNote').value = '';
+  updatePaymentModalPreview();
+  renderPaymentModalDayList();
+  showToast(kind === 'reimbursement'
+    ? `✅ Reembolso de ${formatMoney(amount)} lançado (somado no caixa)!`
+    : `✅ Pagamento de ${formatMoney(amount)} (${method}) lançado!`);
+}
+
+function initModalEvents() {
+  ensureStateCollections();
+  document.getElementById('btnBackFromRide').addEventListener('click', callbacks.goHome);
+  document.getElementById('btnCancelModal').addEventListener('click', callbacks.goHome);
+  document.getElementById('btnGetGps').addEventListener('click', () => captureGps(syncBairroDropdownCheckboxes));
+  document.getElementById('btnGeocodeAddress').addEventListener('click', () => geocodeTypedAddress(syncBairroDropdownCheckboxes));
+  document.getElementById('personName').addEventListener('input', syncClientDropdownCheckboxes);
+  document.getElementById('neighborhoodName').addEventListener('input', syncBairroDropdownCheckboxes);
+  document.getElementById('cityName').addEventListener('input', () => renderBairroChips());
+  document.getElementById('btnToggleClientDropdown').addEventListener('click', () => { document.getElementById('clientDropdownMenu').classList.toggle('open'); });
+  document.getElementById('btnClientArrow')?.addEventListener('click', () => {
+    const menu = document.getElementById('clientDropdownMenu');
+    const wrap = document.getElementById('clientDropdownWrap');
+    if (menu && wrap && !wrap.classList.contains('hidden')) menu.classList.toggle('open');
+  });
+  document.getElementById('btnToggleBairroDropdown').addEventListener('click', () => { document.getElementById('bairroDropdownMenu').classList.toggle('open'); });
+  document.getElementById('btnBairroArrow')?.addEventListener('click', () => {
+    const menu = document.getElementById('bairroDropdownMenu');
+    if (menu) menu.classList.toggle('open');
+  });
+  document.getElementById('rideOriginSelect').addEventListener('change', e => {
+    const row = document.getElementById('newOriginRow'), input = document.getElementById('rideOrigin');
+    if (e.target.value === '__NEW__') { row.classList.remove('hidden'); input.value = ''; input.focus(); }
+    else { row.classList.add('hidden'); input.value = e.target.value; }
+  });
+
+  const rideTypeSel = document.getElementById('rideTypeSelect');
+  rideTypeSel?.addEventListener('change', () => {
+    const t = rideTypeSel.value || 'normal';
+    const isSpot = t === 'spot';
+    const isCourtesy = t === 'courtesy';
+    const priceInput = document.getElementById('ridePrice');
+    const lblPrice = document.getElementById('lblPrice');
+    document.getElementById('personName').required = !isSpot;
+    document.getElementById('streetName').required = !isSpot && !isCourtesy;
+    document.getElementById('neighborhoodName').required = !isSpot && !isCourtesy;
+    if (isCourtesy) {
+      setMoneyInputFromNumber(priceInput, 0);
+      priceInput.disabled = true;
+      priceInput.required = false;
+      if (lblPrice) lblPrice.textContent = 'Valor da Corrida (Grátis — não soma no caixa)';
+    } else {
+      priceInput.disabled = false;
+      priceInput.required = !isSpot;
+      if (lblPrice) lblPrice.textContent = 'Valor da Corrida (R$) — digite só números (ex: 1000 = R$ 10,00) *';
+    }
+  });
+
+  document.getElementById('rideForm').addEventListener('submit', e => { e.preventDefault(); saveRideRecord(false); });
+  document.getElementById('btnSaveAndAnother').addEventListener('click', () => saveRideRecord(true));
+  const launchBtn = document.getElementById('btnOpenPayment');
+  const launchMenu = document.getElementById('launchDropdownMenu');
+  const launchWrap = document.getElementById('launchDropdownWrap');
+  launchBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = !launchMenu?.classList.contains('hidden');
+    launchMenu?.classList.toggle('hidden', isOpen);
+    launchBtn.setAttribute('aria-expanded', String(!isOpen));
+  });
+  launchMenu?.querySelectorAll('[data-launch-type]').forEach(item => {
+    item.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const chosen = item.getAttribute('data-launch-type') || 'payment';
+      launchMenu.classList.add('hidden');
+      launchBtn?.setAttribute('aria-expanded', 'false');
+      openPaymentModal(chosen);
+    });
+  });
+  document.addEventListener('click', (e) => {
+    if (launchMenu && !launchMenu.classList.contains('hidden') && !launchWrap?.contains(e.target)) {
+      launchMenu.classList.add('hidden');
+      launchBtn?.setAttribute('aria-expanded', 'false');
+    }
+  });
+  document.getElementById('btnBackFromPayment')?.addEventListener('click', callbacks.goHome);
+  document.getElementById('btnCancelPayment')?.addEventListener('click', callbacks.goHome);
+  document.getElementById('payModalDate')?.addEventListener('change', () => { updatePaymentModalPreview(); renderPaymentModalDayList(); });
+  document.getElementById('payModalAmount')?.addEventListener('moneychange', updatePaymentModalPreview);
+  document.getElementById('paymentForm')?.addEventListener('submit', saveStandalonePayment);
+  document.getElementById('btnCloseCash').addEventListener('click', openCashModal);
+  document.getElementById('btnBackFromCash').addEventListener('click', callbacks.goHome);
+  document.getElementById('btnBottomBackCash').addEventListener('click', callbacks.goHome);
+  document.getElementById('paymentInput').addEventListener('moneychange', () => updateCashModalPreview());
+  document.getElementById('btnPayZero').addEventListener('click', () => { setMoneyInputFromNumber(document.getElementById('paymentInput'), 0); updateCashModalPreview(); });
+  document.getElementById('btnPayExact').addEventListener('click', () => { setMoneyInputFromNumber(document.getElementById('paymentInput'), Math.max(0, getLedgerForDate(state.currentDate).totalDue)); updateCashModalPreview(); });
+  document.getElementById('btnSaveCashClosing').addEventListener('click', () => {
+    const ledger = getLedgerForDate(state.currentDate);
+    const paid = getNumberFromMoneyInput(document.getElementById('paymentInput'));
+    const closedAtTime = getCurrentTimeStr();
+    setClosingRecordForDateAndOrigin(state.currentDate, state.selectedCashOrigin, { paid, closingBalance: ledger.totalDue - paid, closedAtTime });
+    saveData('Caixa fechado'); callbacks.renderDayRides(); document.getElementById('btnReopenCashClosing')?.classList.remove('hidden'); updateCashModalPreview(closedAtTime); showToast(`✅ Caixa fechado às ${closedAtTime}!`);
+  });
+  document.getElementById('btnReopenCashClosing')?.addEventListener('click', () => {
+    const dayEntry = state.closings[state.currentDate];
+    const oKey = getOriginKey(state.selectedCashOrigin);
+    if (dayEntry?.byOrigin && dayEntry.byOrigin[oKey]) delete dayEntry.byOrigin[oKey];
+    if (dayEntry && oKey === 'leticia' && dayEntry.paid !== undefined) {
+      delete dayEntry.paid; delete dayEntry.closingBalance; delete dayEntry.closedAtTime;
+    }
+    saveData('Caixa reaberto');
+    document.getElementById('btnReopenCashClosing')?.classList.add('hidden');
+    callbacks.renderDayRides();
+    openCashModal();
+    showToast('🔓 Caixa reaberto! Saldo restaurado.');
+  });
+  document.getElementById('btnCopySummary').addEventListener('click', () => { const txt = document.getElementById('cashSummaryText'); txt.select(); navigator.clipboard?.writeText(txt.value).catch(() => document.execCommand('copy')); showToast('📋 Resumo copiado!'); });
+
+  const backupModal = document.getElementById('backupModal');
+  const backupInput = document.getElementById('backupFileInput');
+  document.getElementById('btnOpenBackup')?.addEventListener('click', () => backupModal?.classList.add('open'));
+  document.getElementById('btnCloseBackupModal')?.addEventListener('click', () => backupModal?.classList.remove('open'));
+  document.getElementById('btnExportJsonBackup')?.addEventListener('click', () => {
+    const payload = { app: 'Uber da Filha', version: MODULE_VERSION, exportedAt: new Date().toISOString(), data: { ...state, customIcon: JSON.parse(localStorage.getItem('uber_filha_custom_icon_v1') || 'null') } };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `BKP_uber_${state.currentDate.replace(/-/g, '')}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast('💾 Backup JSON exportado!');
+  });
+  document.getElementById('btnImportJsonBackup')?.addEventListener('click', () => backupInput?.click());
+  backupInput?.addEventListener('change', async e => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      const src = parsed?.data || parsed || {};
+      state.rides = Array.isArray(src.rides) ? src.rides : [];
+      state.payments = Array.isArray(src.payments) ? src.payments : [];
+      state.contacts = Array.isArray(src.contacts) ? src.contacts : [];
+      state.closings = src.closings && typeof src.closings === 'object' ? src.closings : {};
+      state.openingOverrides = src.openingOverrides && typeof src.openingOverrides === 'object' ? src.openingOverrides : {};
+      state.savedOrigins = Array.isArray(src.savedOrigins) && src.savedOrigins.length ? src.savedOrigins : ['Letícia'];
+      state.regionMemory = Array.isArray(src.regionMemory) ? src.regionMemory : [];
+      if (src.selectedCashOrigin) state.selectedCashOrigin = src.selectedCashOrigin;
+      if (src.customIcon) localStorage.setItem('uber_filha_custom_icon_v1', JSON.stringify(src.customIcon));
+      saveData('Backup restaurado');
+      populateRideOriginDropdown(state.selectedCashOrigin);
+      renderBairroChips();
+      renderClientDropdown();
+      callbacks.renderDayRides();
+      callbacks.renderSavedContacts();
+      applySavedCustomIconToDom();
+      backupModal?.classList.remove('open');
+      showToast('✅ Backup restaurado com sucesso!');
+    } catch {
+      alert('Não foi possível restaurar este arquivo de backup.');
+    } finally {
+      backupInput.value = '';
+    }
+  });
+
+  document.getElementById('btnEditOpeningModal').addEventListener('click', openEditOpeningModal);
+  document.getElementById('btnOpenOpeningBalance')?.addEventListener('click', openEditOpeningModal);
+  document.getElementById('btnCloseEditOpening').addEventListener('click', () => document.getElementById('editOpeningModal').classList.remove('open'));
+  document.getElementById('btnSaveEditOpening').addEventListener('click', () => {
+    const key = `${state.currentDate}|${getOriginKey(state.selectedCashOrigin)}`;
+    const rawVal = getNumberFromMoneyInput(document.getElementById('editOpeningAmount'));
+    state.openingOverrides[key] = document.getElementById('editOpeningType').value === 'credit' ? -Math.abs(rawVal) : Math.abs(rawVal);
+    saveData('Saldo anterior ajustado'); document.getElementById('editOpeningModal').classList.remove('open'); callbacks.renderDayRides(); showToast('✅ Saldo anterior corrigido!');
+  });
+  document.getElementById('btnResetEditOpening').addEventListener('click', () => {
+    delete state.openingOverrides[`${state.currentDate}|${getOriginKey(state.selectedCashOrigin)}`];
+    saveData('Saldo anterior automático'); document.getElementById('editOpeningModal').classList.remove('open'); callbacks.renderDayRides(); showToast('🔄 Cálculo automático restaurado!');
+  });
+
+  document.getElementById('btnOpenReconcile').addEventListener('click', openReconcileModal);
+  document.getElementById('btnBackFromReconcile').addEventListener('click', callbacks.goHome);
+  document.getElementById('recExtraPayment').addEventListener('moneychange', updateReconcileSimulation);
+  document.getElementById('btnApplySimulatedPayment').addEventListener('click', () => {
+    const ledger = getLedgerForDate(state.currentDate, state.selectedCashOrigin);
+    const newPaid = (ledger.isClosed ? Number(ledger.paid || 0) : 0) + getNumberFromMoneyInput(document.getElementById('recExtraPayment'));
+    setClosingRecordForDateAndOrigin(state.currentDate, state.selectedCashOrigin, { paid: newPaid, closingBalance: ledger.totalDue - newPaid, closedAtTime: getCurrentTimeStr() });
+    saveData('Pagamento na conferência'); callbacks.renderDayRides(); openReconcileModal(); showToast('✅ Pagamento lançado!');
+  });
+  document.getElementById('btnRebuildLedgerClean').addEventListener('click', () => {
+    const oKey = getOriginKey(state.selectedCashOrigin);
+    Object.keys(state.openingOverrides).forEach(k => { if (k.endsWith(`|${oKey}`)) delete state.openingOverrides[k]; });
+    Object.keys(state.closings).forEach(d => { if (state.closings[d]?.byOrigin?.[oKey]) delete state.closings[d].byOrigin[oKey]; });
+    saveData('Saldo reorganizado'); callbacks.renderDayRides(); openReconcileModal(); showToast('🔄 Saldo reorganizado!');
+  });
+
+  let deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
+  document.getElementById('btnOpenShortcut').addEventListener('click', () => document.getElementById('shortcutModal').classList.add('open'));
+  document.getElementById('btnCloseShortcutModal').addEventListener('click', callbacks.goHome);
+  document.getElementById('btnDoneShortcut').addEventListener('click', callbacks.goHome);
+  document.getElementById('btnDirectPwaInstall').addEventListener('click', async () => {
+    if (deferredPrompt) { deferredPrompt.prompt(); const res = await deferredPrompt.userChoice; deferredPrompt = null; if (res?.outcome === 'accepted') { showToast('✅ Instalado!'); callbacks.goHome(); return; } }
+    showToast('ℹ️ Use os 3 pontinhos do Chrome > "Adicionar à tela inicial".');
+  });
+
+  document.getElementById('btnOpenExit').addEventListener('click', () => document.getElementById('exitModal').classList.add('open'));
+  document.getElementById('btnCloseExitModal').addEventListener('click', callbacks.goHome);
+  document.getElementById('btnMinimizeApp').addEventListener('click', () => {
+    saveData();
+    const ledger = getLedgerForDate(state.currentDate);
+    document.getElementById('exitModal').classList.remove('open');
+    document.getElementById('standbyDate').textContent = formatDateBR(state.currentDate);
+    document.getElementById('standbyTotal').textContent = formatMoney(ledger.closingBalance);
+    document.getElementById('standbyScreen').classList.add('open');
+  });
+  document.getElementById('btnResumeApp').addEventListener('click', () => { callbacks.goHome(); showToast('🚗 Bem-vindo de volta!'); });
+  document.getElementById('btnCloseSession').addEventListener('click', () => {
+    saveData();
+    document.body.innerHTML = `<div class="session-closed-screen"><div class="session-closed-emoji">✅</div><h2 class="session-closed-title">Dados Salvos e Sessão Encerrada</h2><p class="session-closed-copy">Agora você já pode fechar esta aba com segurança.</p><button type="button" class="session-reopen-btn" onclick="location.reload()">🔄 Reabrir Aplicativo</button></div>`;
+  });
+}
+
+
+return {MODULE_VERSION, setModalCallbacks, populateRideOriginDropdown, getAllOriginsList, syncBairroDropdownCheckboxes, renderBairroChips, syncClientDropdownCheckboxes, renderClientDropdown, openRideModal, updateCashModalPreview, openCashModal, openEditOpeningModal, openReconcileModal, updateReconcileSimulation, renderPaymentModalDayList, updatePaymentModalPreview, openPaymentModal, saveStandalonePayment, initModalEvents};
+})();
+__m['reports'] = (() => {
+const { state, buildFullAddress, formatMoney, escapeHtml, showToast } = __m['storage'];
+const { getLedgerForDate, getOriginKey } = __m['ledger'];
+const { getAllOriginsList } = __m['modals'];
+// Uber da Filha - reports.js - v2.38.0-cloud
+const MODULE_VERSION = '2.38.0-cloud';
+
+
+function getTodayIsoLocal() {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+}
+
+function formatDateBR(isoDate) {
+  const parts = String(isoDate || '').split('-');
+  if (parts.length !== 3) return isoDate || '';
+  return `${parts[2]}/${parts[1]}/${parts[0]}`;
+}
+
+function populateReportGroupSelect() {
+  const sel = document.getElementById('reportGroupFilter');
+  if (!sel) return;
+  const prev = sel.dataset.initialized ? (sel.value || 'Letícia') : 'Letícia';
+  const origins = getAllOriginsList();
+  sel.innerHTML = `<option value="__ALL__">Todos (Agrupado por Letícia, Particular, etc.)</option>` +
+    origins.map(o => `<option value="${escapeHtml(o)}">Apenas: ${escapeHtml(o)}</option>`).join('');
+  const leticiaOpt = Array.from(sel.options).find(opt => opt.value.toLowerCase() === 'letícia' || opt.value.toLowerCase() === 'leticia');
+  const defaultVal = leticiaOpt ? leticiaOpt.value : (origins[0] || '__ALL__');
+  sel.value = Array.from(sel.options).some(opt => opt.value === prev) ? prev : defaultVal;
+  sel.dataset.initialized = '1';
+}
+
+function renderReportView() {
+  const fallbackDate = state.currentDate || getTodayIsoLocal();
+  let d1 = document.getElementById('reportStartDate').value || fallbackDate;
+  let d2 = document.getElementById('reportEndDate').value || fallbackDate;
+  if (d1 > d2) [d1, d2] = [d2, d1];
+
+  const filterVal = document.getElementById('reportGroupFilter').value || 'Letícia';
+  const periodRides = state.rides.filter(r => r.date && r.date >= d1 && r.date <= d2);
+  const filteredRides = filterVal === '__ALL__'
+    ? periodRides
+    : periodRides.filter(r => getOriginKey(r.origin || 'Letícia') === getOriginKey(filterVal));
+
+  const periodPayments = (state.payments || []).filter(p => p.date && p.date >= d1 && p.date <= d2);
+  const filteredPayments = filterVal === '__ALL__'
+    ? periodPayments
+    : periodPayments.filter(p => getOriginKey(p.origin || 'Letícia') === getOriginKey(filterVal));
+
+  const groupsMap = {};
+  const ensureGroup = gName => {
+    const clean = String(gName || 'Letícia').trim() || 'Letícia';
+    if (!groupsMap[clean]) groupsMap[clean] = { name: clean, count: 0, courtesyCount: 0, total: 0, items: [], payments: [], reimbursements: [] };
+    return groupsMap[clean];
+  };
+
+  filteredRides.forEach(r => {
+    const g = ensureGroup(r.origin || 'Letícia');
+    g.count += 1;
+    if (r.isCourtesy) g.courtesyCount += 1;
+    g.total += r.isCourtesy ? 0 : Number(r.price || 0);
+    g.items.push(r);
+  });
+
+  filteredPayments.forEach(p => {
+    const g = ensureGroup(p.origin || 'Letícia');
+    if (p.kind === 'reimbursement') g.reimbursements.push(p);
+    else g.payments.push(p);
+  });
+
+  // Dia sem movimento também entra no relatório se houver saldo pendente ou crédito anterior
+  const hasGroup = key => Object.keys(groupsMap).some(n => getOriginKey(n) === key);
+  getAllOriginsList()
+    .filter(o => filterVal === '__ALL__' || getOriginKey(o) === getOriginKey(filterVal))
+    .forEach(o => {
+      if (!hasGroup(getOriginKey(o)) && Math.abs(getLedgerForDate(d1, o).openingBalance) > 0.005) ensureGroup(o);
+    });
+
+  const groupsList = Object.values(groupsMap).sort((a, b) => b.total - a.total);
+  const grandTotal = filteredRides.reduce((acc, r) => acc + (r.isCourtesy ? 0 : Number(r.price || 0)), 0);
+  const grandReimbursements = filteredPayments.filter(p => p.kind === 'reimbursement').reduce((acc, p) => acc + Number(p.amount || 0), 0);
+  const grandPayments = filteredPayments.filter(p => p.kind !== 'reimbursement').reduce((acc, p) => acc + Number(p.amount || 0), 0);
+  const grandOpening = groupsList.reduce((acc, g) => acc + Number(getLedgerForDate(d1, g.name).openingBalance || 0), 0);
+  const grandClosingPaid = groupsList.reduce((acc, g) => {
+    const endL = getLedgerForDate(d2, g.name);
+    return acc + (endL.isClosed ? Number(endL.paid || 0) : 0);
+  }, 0);
+  const grandReceivable = grandOpening + grandTotal + grandReimbursements - grandPayments - grandClosingPaid;
+  const cardsEl = document.getElementById('reportSummaryCards');
+
+  if (!groupsList.length) {
+    cardsEl.innerHTML = `<div class="empty-state"><div>Nenhuma corrida ou lançamento encontrado de <strong>${formatDateBR(d1)}</strong> a <strong>${formatDateBR(d2)}</strong>.</div></div>`;
+  } else {
+    const boxStateClass = grandReceivable < -0.005
+      ? 'report-receivable-credit'
+      : (grandReceivable > 0.005 ? 'report-receivable-debt' : '');
+    const boxTitle = grandReceivable < -0.005
+      ? `💎 EM HAVER / CRÉDITO DELA (${filterVal === '__ALL__' ? 'Geral' : filterVal})`
+      : (grandReceivable > 0.005
+        ? `⚡ A RECEBER / DEVEDOR (${filterVal === '__ALL__' ? 'Geral' : filterVal})`
+        : `✅ QUITADO (${filterVal === '__ALL__' ? 'Geral' : filterVal})`);
+    const receivableLabel = grandReceivable > 0.005
+      ? formatMoney(grandReceivable)
+      : (grandReceivable < -0.005 ? `+ ${formatMoney(Math.abs(grandReceivable))}` : 'R$ 0,00 (Quitado)');
+    const openingPart = Math.abs(grandOpening) > 0.005
+      ? `Abertura: ${grandOpening > 0 ? '+' : '-'}${formatMoney(Math.abs(grandOpening))}  +  `
+      : '';
+    const closingPart = grandClosingPaid > 0.005
+      ? `  −  Fechamento: ${formatMoney(grandClosingPaid)}`
+      : '';
+    const receivableSub = grandReimbursements > 0
+      ? `${openingPart}Corridas: ${formatMoney(grandTotal)}  +  Reembolsos: ${formatMoney(grandReimbursements)}  −  Pagamentos: ${formatMoney(grandPayments)}${closingPart}`
+      : `${openingPart}Corridas: ${formatMoney(grandTotal)}  −  Pagamentos: ${formatMoney(grandPayments)}${closingPart}`;
+    cardsEl.innerHTML = `
+      <div class="cash-box-panel mb-0">
+        ${Math.abs(grandOpening) > 0.005 ? `<div class="cash-line"><span>Saldo anterior (abertura):</span><strong style="color:${grandOpening > 0 ? '#fca5a5' : '#93c5fd'};">${grandOpening > 0 ? '+' : '-'} ${formatMoney(Math.abs(grandOpening))}</strong></div>` : ''}
+        <div class="cash-line total"><span>Total no período (${filteredRides.length} ${filteredRides.length === 1 ? 'corrida' : 'corridas'}):</span><span class="accent-green">${formatMoney(grandTotal)}</span></div>
+        ${grandReimbursements > 0 ? `<div class="cash-line"><span style="font-weight:800;">REEMBOLSOS / DESPESAS</span><strong style="color:#fbbf24;">+ ${formatMoney(grandReimbursements)}</strong></div>` : ''}
+        <div class="cash-line"><span style="font-weight:800;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px;">PAGAMENTOS NO PERÍODO</span><strong style="color:#60a5fa;">- ${formatMoney(grandPayments)}</strong></div>
+        ${grandClosingPaid > 0.005 ? `<div class="cash-line"><span style="font-weight:800;">PAGAMENTO (FECHAMENTO${Math.abs(grandReceivable) < 0.005 ? ' - INTEGRAL' : ''})</span><strong style="color:#10b981;">- ${formatMoney(grandClosingPaid)}</strong></div>` : ''}
+        ${groupsList.map(g => `<div class="cash-line"><span>🏷️ <strong>${escapeHtml(g.name)}</strong> (${g.count})</span><strong>${formatMoney(g.total)}</strong></div>`).join('')}
+        <div class="report-receivable-box ${boxStateClass}">
+          <div class="report-receivable-label">${escapeHtml(boxTitle)}</div>
+          <div class="report-receivable-value">${escapeHtml(receivableLabel)}</div>
+          <div class="report-receivable-sub">${escapeHtml(receivableSub)}</div>
+        </div>
+      </div>`;
+  }
+
+  const periodoLabel = d1 === d2 ? formatDateBR(d1) : `${formatDateBR(d1)} a ${formatDateBR(d2)}`;
+  const isReportClosed = groupsList.length > 0 && groupsList.every(g => getLedgerForDate(d2, g.name).isClosed);
+  const reportTitle = isReportClosed
+    ? `Relatório do fechamento do caixa (${periodoLabel})*`
+    : `Relatório (${periodoLabel})*`;
+  const eqLine = '=====================';
+  const dashLine = '---------------------------------';
+
+  let txt = `${eqLine}\n${reportTitle}\n${eqLine}\n`;
+
+  if (!groupsList.length) {
+    txt += 'Nenhuma corrida ou lançamento nesse período.\n';
+  } else {
+    groupsList.forEach((g, gIdx) => {
+      const startLedger = getLedgerForDate(d1, g.name);
+      const endLedger = getLedgerForDate(d2, g.name);
+      const openingBal = Number(startLedger.openingBalance || 0);
+      const groupReimbursementsTotal = g.reimbursements.reduce((acc, p) => acc + Number(p.amount || 0), 0);
+      const groupPaymentsTotal = g.payments.reduce((acc, p) => acc + Number(p.amount || 0), 0);
+      const closingPaid = endLedger.isClosed ? Number(endLedger.paid || 0) : 0;
+      const saldoAntesFechamento = openingBal + g.total + groupReimbursementsTotal - groupPaymentsTotal;
+      const saldoFinal = endLedger.isClosed ? (saldoAntesFechamento - closingPaid) : saldoAntesFechamento;
+
+      if (filterVal === '__ALL__') txt += `*${g.name}*\n`;
+      if (openingBal < -0.005) txt += `• Saldo Anterior (CR): -${formatMoney(Math.abs(openingBal))}\n`;
+      else if (openingBal > 0.005) txt += `• Saldo Anterior (DB): +${formatMoney(openingBal)}\n`;
+      else txt += '• Saldo Anterior: R$ 0,00\n';
+
+      txt += `${dashLine}\n`;
+      const paidCount = g.count - g.courtesyCount;
+      const courtesyTxt = g.courtesyCount > 0
+        ? ` — ${paidCount} ${paidCount === 1 ? 'paga' : 'pagas'} + ${g.courtesyCount} ${g.courtesyCount === 1 ? 'cortesia' : 'cortesias'}`
+        : '';
+      txt += `• Corridas no período (${g.count}${courtesyTxt}): ${formatMoney(g.total)}\n`;
+
+      if (g.reimbursements.length) {
+        const notes = g.reimbursements.slice().reverse().map(p => p.note ? `(${p.note})` : '').filter(Boolean).join(' ');
+        txt += `• Reembolsos / Despesas: +${formatMoney(groupReimbursementsTotal)}${notes ? ` ${notes}` : ''}\n`;
+      }
+      if (g.payments.length) {
+        const notes = g.payments.slice().reverse().map(p => p.note ? `(${p.note})` : '').filter(Boolean).join(' ');
+        txt += `• Pagamentos: -${formatMoney(groupPaymentsTotal)}${notes ? ` ${notes}` : ''}\n`;
+      }
+
+      if (endLedger.isClosed) {
+        txt += `${dashLine}\n  -=Fechamento do Caixa=-\n`;
+        txt += closingPaid > 0.005 ? `. Valor Pago: -${formatMoney(closingPaid)}\n` : '. Valor Pago: R$ 0,00\n';
+        if (saldoFinal > 0.005) txt += `. Saldo Final: ${formatMoney(saldoFinal)}\n. Valor pago a menor (saldo a cobrar no próximo movimento).\n`;
+        else if (saldoFinal < -0.005) txt += `. Saldo Final: ${formatMoney(Math.abs(saldoFinal))} (CR)\n. Valor pago a maior (sobra a deduzir no próximo movimento).\n`;
+        else txt += '. Saldo Final: R$ 0,00\n. Quitado Integralmente.\n';
+      } else {
+        txt += `${dashLine}\n`;
+        if (saldoFinal > 0.005) txt += `⚡ _*A RECEBER DE ${g.name.toUpperCase()}: ${formatMoney(saldoFinal)}*_\n`;
+        else if (saldoFinal < -0.005) txt += `💎 _*EM HAVER (CR DE ${g.name.toUpperCase()}): +${formatMoney(Math.abs(saldoFinal))}*_\n`;
+        else txt += `✅ _*SALDO FINAL (${g.name.toUpperCase()}): R$ 0,00 (QUITADO)*_\n`;
+      }
+
+      txt += `${eqLine}\n*Descritivo das corridas:*\n${dashLine}\n`;
+      if (!g.items.length) txt += 'Nenhuma corrida neste período.\n';
+      g.items.slice().reverse().forEach((item, idx) => {
+        const addrLine = item.address || buildFullAddress(item.street, item.number, item.neighborhood);
+        const valorStr = item.isCourtesy ? 'Grátis (Cortesia)' : formatMoney(item.price);
+        txt += `${idx + 1}. *${item.name}* — ${valorStr} (${item.time || '--:--'})\n   ${addrLine}\n`;
+      });
+      txt += `${dashLine}\n`;
+      if (gIdx < groupsList.length - 1) txt += `${eqLine}\n`;
+    });
+  }
+
+  document.getElementById('reportTextArea').value = txt.trim();
+  document.getElementById('btnShareReportWhatsApp').href = `https://wa.me/?text=${encodeURIComponent(txt.trim())}`;
+}
+
+function setMonthRange(offsetMonths = 0) {
+  const base = new Date();
+  const first = new Date(base.getFullYear(), base.getMonth() + offsetMonths, 1);
+  const last = new Date(base.getFullYear(), base.getMonth() + offsetMonths + 1, 0);
+  const toIso = dt => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+  document.getElementById('reportStartDate').value = toIso(first);
+  document.getElementById('reportEndDate').value = toIso(last);
+  renderReportView();
+}
+
+function openReportModal() {
+  populateReportGroupSelect();
+  const activeDate = state.currentDate || getTodayIsoLocal();
+  const startEl = document.getElementById('reportStartDate');
+  const endEl = document.getElementById('reportEndDate');
+  if (startEl) startEl.value = activeDate;
+  if (endEl) endEl.value = activeDate;
+  renderReportView();
+  document.getElementById('reportModal').classList.add('open');
+}
+
+function closeReportAndGoHome() {
+  document.getElementById('reportModal')?.classList.remove('open');
+  document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function initReportEvents() {
+  document.getElementById('btnBackFromReport')?.addEventListener('click', closeReportAndGoHome);
+  document.getElementById('btnBottomBackReport')?.addEventListener('click', closeReportAndGoHome);
+  document.getElementById('btnOpenReports').addEventListener('click', openReportModal);
+  document.getElementById('reportStartDate').addEventListener('change', renderReportView);
+  document.getElementById('reportEndDate').addEventListener('change', renderReportView);
+  document.getElementById('reportGroupFilter').addEventListener('change', renderReportView);
+  document.getElementById('btnReportThisMonth').addEventListener('click', () => setMonthRange(0));
+  document.getElementById('btnReportPrevMonth').addEventListener('click', () => setMonthRange(-1));
+  document.getElementById('btnReportToday').addEventListener('click', () => {
+    const t = getTodayIsoLocal();
+    document.getElementById('reportStartDate').value = t;
+    document.getElementById('reportEndDate').value = t;
+    renderReportView();
+  });
+  document.getElementById('btnCopyReport').addEventListener('click', () => {
+    const txt = document.getElementById('reportTextArea');
+    txt.select();
+    navigator.clipboard?.writeText(txt.value).catch(() => document.execCommand('copy'));
+    showToast('📋 Relatório copiado!');
+  });
+  document.getElementById('btnExportReportCsv')?.addEventListener('click', exportAllTablesCsv);
+}
+
+function csvEscape(val) {
+  const s = val === null || val === undefined ? '' : String(val);
+  if (/[;"\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+
+function exportAllTablesCsv() {
+  const start = document.getElementById('reportStartDate')?.value || '';
+  const end = document.getElementById('reportEndDate')?.value || '';
+  const inRange = d => {
+    if (!d) return true;
+    if (start && d < start) return false;
+    if (end && d > end) return false;
+    return true;
+  };
+  const rows = [];
+  const pushRow = (...cols) => rows.push(cols.map(csvEscape).join(';'));
+  pushRow('TABELA', 'ID_OU_CHAVE', 'DATA', 'HORA', 'ORIGEM_OU_PESSOA', 'CAMPO_1', 'CAMPO_2', 'VALOR_BRL', 'OBSERVACOES');
+
+  (state.rides || []).filter(r => inRange(r.date)).forEach(r => {
+    pushRow('CORRIDAS', r.id || '', r.date || '', r.time || '', r.origin || '', r.name || '', r.address || '', (Number(r.price || 0)).toFixed(2).replace('.', ','), r.isCourtesy ? 'Cortesia' : '');
+  });
+  (state.payments || []).filter(p => inRange(p.date)).forEach(p => {
+    const tipo = p.kind === 'reimbursement' ? 'REEMBOLSOS' : 'PAGAMENTOS';
+    pushRow(tipo, p.id || '', p.date || '', p.time || '', p.origin || '', p.method || '', p.note || '', (Number(p.amount || 0)).toFixed(2).replace('.', ','), '');
+  });
+
+  const csvContent = '\uFEFF' + rows.join('\r\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `uber-da-filha-dados-${start || 'inicio'}-a-${end || 'hoje'}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast('📥 CSV exportado com sucesso!');
+}
+
+
+return {MODULE_VERSION, populateReportGroupSelect, renderReportView, setMonthRange, openReportModal, initReportEvents, exportAllTablesCsv};
+})();
+__m['app'] = (() => {
+const {
+  state,
+  loadData,
+  saveData,
+  syncFromCloud,
+  subscribeToCloudUpdates,
+  attachMoneyMask,
+  buildFullAddress,
+  formatMoney,
+  escapeHtml,
+  showToast
+} = __m['storage'];
+const { esperarUsuario, entrarComGoogle, sairDaConta } = __m['firebase-store'];
+const { getLedgerForDate, getOriginKey } = __m['ledger'];
+const { buildNavLinks, syncCoordsAndMapsLink, parseCoordsFromAnyInput } = __m['geo'];
+const {
+  initModalEvents,
+  openRideModal,
+  openReconcileModal,
+  populateRideOriginDropdown,
+  renderBairroChips,
+  renderClientDropdown,
+  setModalCallbacks
+} = __m['modals'];
+const { initReportEvents, populateReportGroupSelect, renderReportView } = __m['reports'];
+const { initIconStudio, applySavedCustomIconToDom } = __m['icon-studio'];
+// Uber da Filha - app.js - v2.38.0-cloud
+
+function getTodayIsoLocal() {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+}
+
+function formatDateBR(isoDate) {
+  const parts = String(isoDate || '').split('-');
+  if (parts.length !== 3) return isoDate || '';
+  return `${parts[2]}/${parts[1]}/${parts[0]}`;
+}
+
+function shiftIsoDate(isoDate, deltaDays) {
+  const [y, m, d] = String(isoDate || '').split('-').map(Number);
+  if (!y || !m || !d) return getTodayIsoLocal();
+  const dt = new Date(y, m - 1, d + deltaDays);
+  return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+}
+
+function notifyFutureDateBlocked(todayIso) {
+  showToast(`📅 Hoje (${formatDateBR(todayIso)}) é o último dia — não há data futura nem movimento futuro.`);
+}
+
+function syncDateInputMax() {
+  const dateInput = document.getElementById('selectedDate');
+  if (dateInput) dateInput.max = getTodayIsoLocal();
+}
+
+function updateRuntimePathInfo() {
+  const el = document.getElementById('runtimePathInfo');
+  if (!el) return;
+  const syncLabel = state.meta?.lastCloudError ? ' · ⚠️ Nuvem com erro' : state.meta?.lastCloudSync ? ' · Nuvem OK' : '';
+  el.textContent = `📍 Origem: ${window.location.host || 'local'}${syncLabel}`;
+}
+
+function goHome() {
+  document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
+  document.getElementById('standbyScreen')?.classList.remove('open');
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderSummaryCard() {
+  const ledger = getLedgerForDate(state.currentDate, state.selectedCashOrigin);
+  const labelEl = document.getElementById('mainSummaryLabel');
+  const totalEl = document.getElementById('dayNetTotal');
+  const countEl = document.getElementById('dayCount');
+  const breakdownEl = document.getElementById('balanceBreakdown');
+
+  const displayAmount = ledger.isClosed ? ledger.closingBalance : ledger.totalDue;
+  if (labelEl) {
+    labelEl.textContent = ledger.isClosed
+      ? 'Saldo Final (Caixa Fechado)'
+      : 'Total a Receber Hoje';
+  }
+  if (totalEl) {
+    totalEl.textContent = (displayAmount < -0.005 ? '+ ' : '') + formatMoney(displayAmount);
+  }
+  if (countEl) {
+    const n = ledger.dayRides.length;
+    countEl.textContent = `${n} ${n === 1 ? 'corrida' : 'corridas'}`;
+  }
+  if (breakdownEl) {
+    const parts = [];
+    if (Math.abs(ledger.openingBalance) > 0.005) {
+      parts.push(`Abertura: ${ledger.openingBalance > 0 ? '+' : '-'}${formatMoney(ledger.openingBalance)}`);
+    }
+    parts.push(`Corridas: ${formatMoney(ledger.ridesTotal)}`);
+    if (ledger.dayReimbursementsTotal > 0) {
+      parts.push(`Reembolsos: +${formatMoney(ledger.dayReimbursementsTotal)}`);
+    }
+    if (ledger.dayOnlyPaymentsTotal > 0) {
+      parts.push(`Pagos: -${formatMoney(ledger.dayOnlyPaymentsTotal)}`);
+    }
+    if (ledger.isClosed) {
+      parts.push(`Fechamento: -${formatMoney(ledger.paid)}`);
+    }
+    breakdownEl.innerHTML = parts.map(p => `<div class="breakdown-line"><span>${escapeHtml(p.split(': ')[0])}</span><strong>${escapeHtml(p.split(': ')[1] || '')}</strong></div>`).join('');
+  }
+}
+
+function renderDayRides() {
+  const todayIso = getTodayIsoLocal();
+  if (state.currentDate > todayIso) {
+    state.currentDate = todayIso;
+  }
+
+  const dateInput = document.getElementById('selectedDate');
+  if (dateInput) {
+    dateInput.max = todayIso;
+    if (dateInput.value !== state.currentDate) {
+      dateInput.value = state.currentDate;
+    }
+  }
+
+  renderSummaryCard();
+  updateRuntimePathInfo();
+
+  const listEl = document.getElementById('ridesList');
+  if (!listEl) return;
+
+  const activeOriginKey = getOriginKey(state.selectedCashOrigin || 'Letícia');
+  const dayRides = (state.rides || []).filter(
+    r => r.date === state.currentDate && getOriginKey(r.origin || 'Letícia') === activeOriginKey
+  );
+
+  if (!dayRides.length) {
+    listEl.innerHTML = `<div class="empty-state"><div>Nenhuma corrida em <strong>${formatDateBR(state.currentDate)}</strong> para <strong>${escapeHtml(state.selectedCashOrigin || 'Letícia')}</strong>.</div></div>`;
+    return;
+  }
+
+  listEl.innerHTML = dayRides.map(r => {
+    const addr = r.address || buildFullAddress(r.street, r.number, r.neighborhood);
+    const nav = buildNavLinks(r.coords);
+    const priceLabel = r.isCourtesy ? 'Grátis' : formatMoney(r.price);
+    return `
+      <div class="ride-card">
+        <div class="ride-header">
+          <div>
+            <div class="ride-name">${escapeHtml(r.name || 'Corrida')}</div>
+            <div class="ride-origin">${escapeHtml(r.time || '--:--')} · ${escapeHtml(r.origin || 'Letícia')}</div>
+          </div>
+          <div class="ride-price">${escapeHtml(priceLabel)}</div>
+        </div>
+        <div class="ride-address">📍 ${escapeHtml(addr || 'Sem endereço')}</div>
+        <div class="ride-meta ride-meta-actions">
+          ${nav}
+          <button type="button" class="btn-edit-sm" data-edit-ride="${escapeHtml(r.id)}">✏️ Editar</button>
+          <button type="button" class="btn-danger-sm" data-del-ride="${escapeHtml(r.id)}">🗑️ Excluir</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  listEl.querySelectorAll('[data-edit-ride]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-edit-ride');
+      const ride = (state.rides || []).find(x => x.id === id);
+      if (ride) openRideModal(ride, 'ride');
+    });
+  });
+
+  listEl.querySelectorAll('[data-del-ride]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-del-ride');
+      if (confirm('Excluir esta corrida?')) {
+        state.rides = (state.rides || []).filter(x => x.id !== id);
+        saveData('Corrida excluída');
+        renderAll();
+        showToast('Corrida removida');
+      }
+    });
+  });
+}
+
+function renderSavedContacts() {
+  const countEl = document.getElementById('savedCount');
+  const listEl = document.getElementById('savedList');
+  const query = String(document.getElementById('searchSaved')?.value || '').trim().toLowerCase();
+  const contacts = Array.isArray(state.contacts) ? state.contacts : [];
+  if (countEl) countEl.textContent = String(contacts.length);
+  if (!listEl) return;
+
+  const filtered = query
+    ? contacts.filter(c =>
+        String(c.name || '').toLowerCase().includes(query) ||
+        String(c.address || '').toLowerCase().includes(query) ||
+        String(c.neighborhood || '').toLowerCase().includes(query)
+      )
+    : contacts;
+
+  if (!filtered.length) {
+    listEl.innerHTML = `<div class="empty-state"><div>Nenhum destino salvo encontrado.</div></div>`;
+    return;
+  }
+
+  listEl.innerHTML = filtered.map(c => {
+    const addr = c.address || buildFullAddress(c.street, c.number, c.neighborhood);
+    return `
+      <div class="ride-card">
+        <div class="ride-header">
+          <div>
+            <div class="ride-name">${escapeHtml(c.name || 'Destino')}</div>
+            <div class="ride-origin">${escapeHtml(c.origin || 'Letícia')}</div>
+          </div>
+          <div class="ride-price">${formatMoney(c.price)}</div>
+        </div>
+        <div class="ride-address">📍 ${escapeHtml(addr || 'Sem endereço')}</div>
+        <div class="ride-meta ride-meta-actions">
+          <button type="button" class="btn-edit-sm" data-use-contact="${escapeHtml(c.id)}">🚗 Usar Agora</button>
+          <button type="button" class="btn-edit-sm" data-edit-contact="${escapeHtml(c.id)}">✏️ Editar</button>
+          <button type="button" class="btn-danger-sm" data-del-contact="${escapeHtml(c.id)}">🗑️ Excluir</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  listEl.querySelectorAll('[data-use-contact]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const c = (state.contacts || []).find(x => x.id === btn.getAttribute('data-use-contact'));
+      if (c) openRideModal({ ...c, id: undefined }, false);
+    });
+  });
+
+  listEl.querySelectorAll('[data-edit-contact]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const c = (state.contacts || []).find(x => x.id === btn.getAttribute('data-edit-contact'));
+      if (c) openRideModal(c, 'contact');
+    });
+  });
+
+  listEl.querySelectorAll('[data-del-contact]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-del-contact');
+      if (confirm('Remover este destino salvo?')) {
+        state.contacts = (state.contacts || []).filter(x => x.id !== id);
+        saveData('Destino excluído');
+        renderSavedContacts();
+        renderClientDropdown();
+      }
+    });
+  });
+}
+
+function renderAll() {
+  populateRideOriginDropdown(state.selectedCashOrigin);
+  renderBairroChips();
+  renderClientDropdown();
+  renderDayRides();
+  renderSavedContacts();
+  if (document.getElementById('reportModal')?.classList.contains('open')) {
+    populateReportGroupSelect();
+    renderReportView();
+  }
+}
+
+function initTabsAndNav() {
+  const tabDay = document.getElementById('tabDay');
+  const tabSaved = document.getElementById('tabSaved');
+  const viewDay = document.getElementById('viewDay');
+  const viewSaved = document.getElementById('viewSaved');
+
+  tabDay?.addEventListener('click', () => {
+    tabDay.classList.add('active');
+    tabSaved?.classList.remove('active');
+    viewDay?.classList.remove('hidden');
+    viewSaved?.classList.add('hidden');
+  });
+
+  tabSaved?.addEventListener('click', () => {
+    tabSaved.classList.add('active');
+    tabDay?.classList.remove('active');
+    viewSaved?.classList.remove('hidden');
+    viewDay?.classList.add('hidden');
+    renderSavedContacts();
+  });
+
+  document.getElementById('searchSaved')?.addEventListener('input', renderSavedContacts);
+
+  syncDateInputMax();
+
+  document.getElementById('btnToday')?.addEventListener('click', () => {
+    state.currentDate = getTodayIsoLocal();
+    syncDateInputMax();
+    renderDayRides();
+  });
+  document.getElementById('btnPrevDay')?.addEventListener('click', () => {
+    state.currentDate = shiftIsoDate(state.currentDate, -1);
+    syncDateInputMax();
+    renderDayRides();
+  });
+  document.getElementById('btnNextDay')?.addEventListener('click', () => {
+    const todayIso = getTodayIsoLocal();
+    const current = state.currentDate || todayIso;
+    if (current >= todayIso) {
+      state.currentDate = todayIso;
+      syncDateInputMax();
+      renderDayRides();
+      notifyFutureDateBlocked(todayIso);
+      return;
+    }
+    const nextDate = shiftIsoDate(current, 1);
+    state.currentDate = nextDate > todayIso ? todayIso : nextDate;
+    syncDateInputMax();
+    renderDayRides();
+    if (nextDate > todayIso) notifyFutureDateBlocked(todayIso);
+  });
+  document.getElementById('selectedDate')?.addEventListener('change', e => {
+    const todayIso = getTodayIsoLocal();
+    const chosen = e.target.value;
+    if (!chosen) return;
+    if (chosen > todayIso) {
+      state.currentDate = todayIso;
+      e.target.value = todayIso;
+      renderDayRides();
+      notifyFutureDateBlocked(todayIso);
+      return;
+    }
+    state.currentDate = chosen;
+    renderDayRides();
+  });
+  document.getElementById('homeOriginSelect')?.addEventListener('change', e => {
+    state.selectedCashOrigin = e.target.value || 'Letícia';
+    saveData('Origem selecionada');
+    renderDayRides();
+  });
+  document.getElementById('btnOpenModal')?.addEventListener('click', () => {
+    openRideModal({ origin: state.selectedCashOrigin || 'Letícia' }, false);
+  });
+
+  document.querySelectorAll('.money-input').forEach(attachMoneyMask);
+
+  const coordsEl = document.getElementById('gpsCoords');
+  coordsEl?.addEventListener('input', () => {
+    const parsed = parseCoordsFromAnyInput(coordsEl.value);
+    if (parsed && coordsEl.value !== parsed.formatted) {
+      coordsEl.value = parsed.formatted;
+    }
+    syncCoordsAndMapsLink();
+  });
+  document.getElementById('streetName')?.addEventListener('input', syncCoordsAndMapsLink);
+  document.getElementById('cityName')?.addEventListener('input', syncCoordsAndMapsLink);
+}
+
+function initApp() {
+  loadData();
+  setModalCallbacks({ goHome, renderDayRides, renderSavedContacts });
+  initTabsAndNav();
+  initModalEvents();
+  initReportEvents();
+  initIconStudio();
+  applySavedCustomIconToDom();
+  renderAll();
+  updateRuntimePathInfo();
+
+  // Só libera o uso depois de ler a nuvem, para uma tela vazia ou antiga não gravar por cima
+  const cover = document.createElement('div');
+  cover.id = 'loadingCover';
+  cover.style.cssText = 'position:fixed;inset:0;z-index:200;background:#0f172a;color:#f8fafc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;';
+  cover.innerHTML = '<div>☁️ Carregando seus dados da nuvem...</div>';
+  document.body.appendChild(cover);
+  const addButton = (label, cls, onClick) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `btn ${cls}`;
+    btn.style.maxWidth = '320px';
+    btn.textContent = label;
+    btn.onclick = onClick;
+    cover.appendChild(btn);
+  };
+  const showMessage = text => {
+    cover.innerHTML = '';
+    const div = document.createElement('div');
+    div.textContent = text;
+    cover.appendChild(div);
+  };
+  let loggedIn = false;
+  const offerRetry = () => {
+    if (!cover.isConnected) return;
+    showMessage('⚠️ Ainda não consegui ler a nuvem. Verifique a internet.');
+    addButton('🔄 Tentar de novo', 'btn-primary', () => location.reload());
+    if (!loggedIn) return;
+    if ((state.rides || []).length) addButton('Usar os dados deste celular', 'btn-outline', () => cover.remove());
+    addButton('Trocar de conta', 'btn-outline', () => sairDaConta().then(() => location.reload()));
+  };
+
+  const loadCloud = async () => {
+    loggedIn = true;
+    showMessage('☁️ Carregando seus dados da nuvem...');
+    const slow = setTimeout(offerRetry, 10000);
+    await syncFromCloud(() => {
+      renderAll();
+      updateRuntimePathInfo();
+    });
+    clearTimeout(slow);
+    updateRuntimePathInfo();
+    if (state.meta?.lastCloudError) return offerRetry();
+    cover.remove();
+    subscribeToCloudUpdates(() => {
+      renderAll();
+      updateRuntimePathInfo();
+    });
+  };
+
+  const showLogin = (error = '') => {
+    showMessage(error ? `⚠️ Não consegui entrar (${error}).` : '🔒 Entre com a sua conta Google para abrir o app.');
+    addButton('Entrar com Google', 'btn-primary', () =>
+      entrarComGoogle().then(loadCloud).catch(err => showLogin(err?.code || err?.message || 'erro')));
+  };
+
+  esperarUsuario()
+    .then(user => (user ? loadCloud() : showLogin()))
+    .catch(offerRetry);
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initApp, { once: true });
+} else {
+  initApp();
+}
+
+
+return {};
+})();
+</script>
+</body>
+</html>
+

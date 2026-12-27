@@ -41,11 +41,35 @@ dl{background:var(--card);border:2px solid var(--line);border-radius:10px;paddin
 dl div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
 dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
 button{width:100%;margin-top:16px;padding:14px;font-size:1.05rem;font-weight:700;background:var(--fg);color:var(--bg);border:0;border-radius:8px}
+.abas{display:flex;gap:6px;margin-bottom:10px}
+.abas button{flex:1;margin:0;padding:7px;font-size:.9rem;background:transparent;color:var(--fg);border:2px solid var(--line)}
+.abas button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+#meuzap,#cfone{box-sizing:border-box;width:100%;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:700 1rem system-ui,sans-serif;background:#fff;color:#111}
+input[type=date],input[type=time]{box-sizing:border-box;width:100%;min-width:0;font:700 .95rem system-ui,sans-serif;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#111;min-height:34px}
+button.mini{min-height:34px}
+#registrar,#tudo,#bkp,#repetir{margin-top:8px}
+.item{border-bottom:1px solid var(--line);padding:6px 0;font-size:.85rem}
+.item:last-child{border:0}
+.item div{display:flex;justify-content:space-between;gap:8px}
+.item button{width:auto;margin:4px 6px 0 0;padding:3px 9px;font-size:.75rem;background:transparent;color:var(--fg);border:1px solid var(--line)}
+.envio{margin-top:12px;align-items:stretch}
+.envio a,.envio button{flex:1;width:auto;margin:0;padding:9px;border-radius:8px;border:2px solid var(--line);font:700 .9rem system-ui,sans-serif;text-align:center;text-decoration:none}
+.envio a{background:var(--fg);color:var(--bg)}
+.envio button{background:transparent;color:var(--fg)}
 </style>
 <main>
-<h1>🚕 Calculadora de corrida <small style="display:inline;font-size:.8rem">v1.0.5</small></h1>
+<h1>🚕 Calculadora de corrida <small style="display:inline;font-size:.8rem">v1.1.2</small></h1>
+<nav class="abas"><button type="button" id="abaCalc" aria-pressed="true">🧮 Calcular</button><button type="button" id="abaRel" aria-pressed="false">📋 Relatório</button></nav>
+<div id="telaCalc">
 <div class="taximetro" aria-live="polite">Cobrar nesta corrida<strong id="total">R$ 0,00</strong><span id="resumo"></span></div>
 
+<fieldset><legend>Cliente</legend>
+<label for="cliente">Cliente gravado</label><select id="cliente"></select>
+<label for="cnome">Nome do cliente</label><div class="linha"><input type="text" id="cnome" autocomplete="off"><button id="salvaCli" type="button" class="mini">💾 Salvar</button></div>
+<label for="cfone">WhatsApp do cliente (com DDD)</label><input type="text" id="cfone" inputmode="tel" autocomplete="off">
+<p id="ultima"></p>
+<button id="repetir" type="button" class="mini claro" hidden>↺ Mesmo destino</button>
+</fieldset>
 <fieldset><legend>Esta corrida</legend>
 <label for="destino">Destino gravado</label><select id="destino"></select>
 <label for="nome">Nome do destino</label><div class="linha"><input type="text" id="nome" placeholder="Ex.: Araçatuba - Centro" autocomplete="off"><button id="gravar" type="button" class="mini">💾 Salvar</button></div>
@@ -82,8 +106,36 @@ button{width:100%;margin-top:16px;padding:14px;font-size:1.05rem;font-weight:700
 <div><dt>Valor do tempo</dt><dd id="vt"></dd></div>
 </dl>
 </fieldset>
-<button id="copiar" type="button">Copiar valor para o passageiro</button>
+<fieldset><legend>Registrar corrida</legend>
+<div class="linha"><div><label for="data">Data (vazio = hoje)</label><input type="date" id="data"></div><div><label for="saida">Saída (vazio = agora)</label><input type="time" id="saida"></div></div>
+<div class="linha"><div><label for="cobrado">Valor cobrado (R$)</label><input type="text" id="cobrado" inputmode="numeric" autocomplete="off" data-d="2"></div><label class="check"><input type="checkbox" id="pago" checked>Pago</label></div>
+<p id="dif" aria-live="polite"></p>
+<button id="registrar" type="button" class="mini">✔ Registrar corrida</button>
+<p id="regmsg" role="status"></p>
+</fieldset>
+<fieldset><legend>Resposta do cliente</legend>
+<label for="meuzap">O MEU WhatsApp, com DDD</label><input type="text" id="meuzap" inputmode="tel" autocomplete="off" placeholder="Para onde volta o SIM ou NÃO">
+<p id="zapok"></p>
+</fieldset>
+<div class="linha envio"><a id="zap" rel="noopener" href="https://wa.me/">📲 Enviar no zap</a><button id="copiar" type="button">📄 Copiar mensagem</button></div>
 <p id="msg" role="status"></p>
+</div>
+<div id="telaRel" hidden>
+<fieldset><legend>Filtro</legend>
+<div class="linha"><div><label for="de">De</label><input type="date" id="de"></div><div><label for="ate">Até</label><input type="date" id="ate"></div></div>
+<label for="fcli">Cliente</label><select id="fcli"></select>
+<button id="tudo" type="button" class="mini claro">Ver tudo</button>
+</fieldset>
+<fieldset><legend>Resumo</legend><dl id="totais"></dl></fieldset>
+<fieldset id="boxCli"><legend>Por cliente</legend><dl id="porCli"></dl></fieldset>
+<fieldset><legend>Corridas</legend><div id="corridas"></div></fieldset>
+<fieldset id="boxBkp" hidden><legend>Cópia de segurança</legend>
+<p id="ultbkp"></p>
+<button id="bkp" type="button" class="mini">⬇ Baixar cópia</button>
+<label for="rest">Restaurar uma cópia</label><input type="file" id="rest" accept=".json,application/json">
+<p id="bmsg" role="status"></p>
+</fieldset>
+</div>
 </main>
 <script>
 const ids=['km','busca','min','litro','consumo','litroA','consumoA','manut','fixos','kmmes','hora','margem','minimo'],meus=ids.slice(3);
@@ -114,6 +166,7 @@ function calc(){
   $('resumo').textContent=kmT.toLocaleString('pt-BR')+' km e '+Math.round(minT)+' min'+(total>vkm+vt?' (valor mínimo)':'')+(usaA?' · álcool':' · gasolina')+(comb?'':' · informe preço e km por litro');
   $('compensa').textContent=gas&&alc?'Gasolina '+br(gas)+' por km, álcool '+br(alc)+' por km. Compensa mais '+(alc<gas?'o álcool.':alc>gas?'a gasolina.':'qualquer um.'):'';
   [['comb',comb],['man',man],['fix',fix],['pkm',pkm],['vkm',vkm],['vt',vt]].forEach(([i,v])=>$(i).textContent=br(v));
+  document.dispatchEvent(new Event('calculado'));
   try{const s={volta:$('volta').checked,alcool:$('usaA').checked};meus.forEach(i=>s[i]=n(i));localStorage.setItem('meus',JSON.stringify(s))}catch(e){}
 }
 ids.forEach(i=>{$(i).addEventListener('input',mascara);$(i).addEventListener('focus',e=>e.target.select())});
@@ -146,5 +199,161 @@ $('copiar').onclick=()=>{
 };
 lista();
 calc();
+</script>
+<script>
+function ler(k){try{const v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}}
+function grava(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+let clientes=ler('clientes').filter(c=>typeof c==='string'),corridas=ler('corridas');
+const p2=x=>String(x).padStart(2,'0');
+const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())};
+const dia=s=>String(s).split('-').reverse().join('/');
+const num=v=>v.toLocaleString('pt-BR',{maximumFractionDigits:1});
+const ordem=a=>a.sort((x,y)=>(y.data+y.hora).localeCompare(x.data+x.hora));
+const el=(t,txt)=>{const e=document.createElement(t);if(txt!==undefined)e.textContent=txt;return e};
+function addCliente(nome){const a=clientes.find(c=>chave(c)===chave(nome));if(a)return a;clientes.push(nome);grava('clientes',clientes);return nome}
+function listaClientes(sel){
+  clientes.sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  $('cliente').replaceChildren(new Option(clientes.length?'➕ Novo cliente':'Nenhum cliente gravado ainda',''),...clientes.map(c=>new Option(c,c)));
+  $('cliente').value=sel||'';
+  const f=$('fcli').value;
+  $('fcli').replaceChildren(new Option('Todos os clientes',''),...clientes.map(c=>new Option(c,c)));
+  $('fcli').value=clientes.includes(f)?f:'';
+}
+const doCliente=()=>ordem(corridas.filter(c=>chave(c.cliente)===chave($('cnome').value)));
+function info(){
+  const l=$('cnome').value.trim()?doCliente():[];
+  $('repetir').hidden=!l.length;
+  if(!l.length){$('ultima').textContent='';return}
+  const u=l[0],dif=total-u.valor,mesmo=chave(u.destino)===chave($('nome').value);
+  $('ultima').textContent=l.length+(l.length>1?' corridas':' corrida')+'. Última: '+dia(u.data)+' às '+u.hora+', '+(u.destino||'sem destino')+', '+num(u.km)+' km, '+br(u.valor)+'.'+(mesmo&&Math.abs(dif)>=.01?' Hoje o cálculo dá '+br(total)+' ('+br(Math.abs(dif))+(dif>0?' a mais).':' a menos).'):'');
+}
+$('cliente').onchange=()=>{$('cnome').value=$('cliente').value;$('cfone').value=(typeof fones!=='undefined'&&fones[chave($('cnome').value)])||'';$('regmsg').textContent='';info()};
+$('cnome').addEventListener('input',info);
+$('nome').addEventListener('input',info);
+document.addEventListener('calculado',info);
+$('salvaCli').onclick=()=>{
+  const nome=$('cnome').value.trim();
+  if(!nome){$('ultima').textContent='Escreva o nome do cliente.';return}
+  const c=addCliente(nome);$('cnome').value=c;guardaFone();listaClientes(c);info();
+  if(!doCliente().length)$('ultima').textContent='Cliente gravado.';
+};
+$('repetir').onclick=()=>{
+  const u=doCliente()[0];if(!u)return;
+  lista(destinos.some(d=>d.nome===u.destino)?u.destino:'');
+  $('nome').value=u.destino;$('km').value=fmt('km',u.ida);$('busca').value=fmt('busca',u.busca||0);
+  $('volta').checked=u.volta;$('min').value=u.min?fmt('min',u.min):'';calc();
+};
+const cent=v=>Math.round(v*100)/100;
+const textoDif=(pago,calc)=>{const d=cent(pago-calc);return d>0?'▲ '+br(d)+' acima':d<0?'▼ '+br(-d)+' abaixo':'igual ao calculado'};
+function mostraDif(){const v=n('cobrado');$('dif').textContent=v?'Calculado '+br(total)+' · '+textoDif(v,total):'Vazio grava o calculado: '+br(total)+'.'}
+$('cobrado').addEventListener('input',mascara);
+$('cobrado').addEventListener('input',mostraDif);
+document.addEventListener('calculado',mostraDif);
+$('registrar').onclick=()=>{
+  const nome=$('cnome').value.trim(),valor=n('cobrado')||Math.round(total*100)/100;
+  if(!nome){$('regmsg').textContent='Falta o nome do cliente, lá em cima.';return}
+  if(!n('km')||!valor){$('regmsg').textContent='Falta a distância da corrida.';return}
+  const agora=new Date(),cli=addCliente(nome),f=$('volta').checked?2:1;
+  corridas.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),data:$('data').value||hoje(),hora:$('saida').value||p2(agora.getHours())+':'+p2(agora.getMinutes()),
+    cliente:cli,destino:$('nome').value.trim(),ida:n('km'),busca:n('busca'),volta:f===2,min:n('min'),km:(n('km')+n('busca'))*f,valor,calculado:cent(total),pago:$('pago').checked});
+  guardaFone();
+  const ok=grava('corridas',corridas);
+  listaClientes(cli);$('cnome').value=cli;info();
+  $('cobrado').value='';$('data').value='';$('saida').value='';$('pago').checked=true;
+  mostraDif();
+  $('regmsg').textContent=ok?'Registrada: '+cli+', '+br(valor)+', '+textoDif(valor,total)+'.':'O celular não deixou gravar.';
+  $('registrar').disabled=true;setTimeout(()=>$('registrar').disabled=false,1500);
+};
+function zapNum(t){let z=t.replace(/\D/g,'').replace(/^0+/,'');if(z.length===10||z.length===11)z='55'+z;return z.length===12||z.length===13?z:''}
+let fones={};try{fones=JSON.parse(localStorage.getItem('fones')||'{}')||{}}catch(e){}
+function guardaFone(){const c=$('cnome').value.trim(),t=$('cfone').value.trim();if(c&&t){fones[chave(c)]=t;grava('fones',fones)}}
+function avisaZap(){const t=$('meuzap').value.trim();$('zapok').textContent=!t?'Sem o seu número, a mensagem vai sem os links.':zapNum(t)?'✔ Links SIM e NÃO ligados.':'Número incompleto. Digite o DDD e o número.'}
+function respostas(d,v){
+  const z=zapNum($('meuzap').value);
+  if(!z)return ' Posso confirmar? Responda SIM ou NÃO.';
+  const link=t=>'https://wa.me/'+z+'?text='+encodeURIComponent(t+(d?' para '+d:'')+', '+br(v)+'.');
+  return ' Posso confirmar? Toque em uma opção e depois em enviar:\n\n✅ SIM\n'+link('SIM, confirmo a corrida')+'\n\n❌ NÃO\n'+link('NÃO vou querer a corrida')+'\n\n';
+}
+try{$('meuzap').value=localStorage.getItem('meuzap')||''}catch(e){}
+$('meuzap').addEventListener('input',()=>{try{localStorage.setItem('meuzap',$('meuzap').value)}catch(e){}avisaZap()});
+avisaZap();
+function mensagem(){
+  const d=$('nome').value.trim(),c=$('cnome').value.trim(),u=c?doCliente().find(x=>chave(x.destino)===chave(d)):null,v=n('cobrado')||total;
+  return 'Olá'+(c?', '+c:'')+'! Sua corrida'+(d?' para '+d:'')+' foi calculada e vai ficar em '+br(v)+'.'+(u&&v-u.valor>=.01?' Houve um reajuste: da última vez foi '+br(u.valor)+'.':'')+respostas(d,v)+' Obrigado pela preferência!';
+}
+const noCelular=/Android|iPhone|iPad/i.test(navigator.userAgent)&&(location.protocol==='file:'||location.hostname.endsWith('github.io'));
+$('zap').onclick=()=>{
+  guardaFone();
+  const t=mensagem(),z=zapNum($('cfone').value);
+  try{navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}
+  $('zap').href=noCelular?'whatsapp://send?'+(z?'phone='+z+'&':'')+'text='+encodeURIComponent(t):'https://wa.me/'+z+'?text='+encodeURIComponent(t);
+  $('msg').textContent='Se a conversa abrir vazia, segure o dedo no campo de escrever e toque em Colar.';
+};
+$('copiar').onclick=()=>{
+  const t=mensagem(),falha=()=>$('msg').textContent='Não deu para copiar. Selecione e copie: '+t;
+  try{navigator.clipboard.writeText(t).then(()=>$('msg').textContent='Copiado. Agora é só colar na mensagem.',falha)}catch(e){falha()}
+};
+const linhaDl=(a,b)=>{const d=el('div');d.append(el('dt',a),el('dd',b));return d};
+const soma=(l,k)=>l.reduce((s,c)=>s+c[k],0);
+function relatorio(){
+  const de=$('de').value,ate=$('ate').value,cli=$('fcli').value;
+  const l=ordem(corridas.filter(c=>(!de||c.data>=de)&&(!ate||c.data<=ate)&&(!cli||c.cliente===cli)));
+  const pagas=l.filter(c=>c.pago),abertas=l.filter(c=>!c.pago);
+  $('totais').replaceChildren(linhaDl('Corridas',String(l.length)),linhaDl('Km rodados',num(soma(l,'km'))),linhaDl('Total',br(soma(l,'valor'))),linhaDl('Recebido',br(soma(pagas,'valor'))),linhaDl('A receber',br(soma(abertas,'valor'))),
+    linhaDl('Acima do calculado',br(l.reduce((s,c)=>s+Math.max(0,c.valor-(c.calculado??c.valor)),0))),
+    linhaDl('Abaixo do calculado',br(l.reduce((s,c)=>s+Math.max(0,(c.calculado??c.valor)-c.valor),0))));
+  const g={};l.forEach(c=>(g[c.cliente]=g[c.cliente]||[]).push(c));
+  $('boxCli').hidden=!!cli||!l.length;
+  $('porCli').replaceChildren(...Object.keys(g).sort((a,b)=>a.localeCompare(b,'pt-BR')).map(k=>linhaDl(k+' ('+g[k].length+')',br(soma(g[k],'valor')))));
+  $('corridas').replaceChildren(...l.map(c=>{
+    const i=el('div');i.className='item';
+    const a=el('div');a.append(el('b',c.cliente),el('b',br(c.valor)));
+    const b=el('div',dia(c.data)+' '+c.hora+' · '+(c.destino||'sem destino')+' · '+num(c.km)+' km');
+    const pg=el('button',c.pago?'✔ Pago':'⏳ A receber');pg.type='button';
+    pg.onclick=()=>{c.pago=!c.pago;grava('corridas',corridas);relatorio()};
+    const ap=el('button','🗑 Apagar');ap.type='button';let armado=false;
+    ap.onclick=()=>{if(!armado){armado=true;ap.textContent='Toque de novo';return}corridas=corridas.filter(x=>x!==c);grava('corridas',corridas);relatorio();info()};
+    i.append(a,b);
+    if(typeof c.calculado==='number')i.append(el('div','Calculado '+br(c.calculado)+' · '+textoDif(c.valor,c.calculado)));
+    i.append(pg,ap);return i;
+  }));
+  if(!l.length)$('corridas').append(el('p',corridas.length?'Nenhuma corrida neste filtro.':'Nenhuma corrida registrada ainda. Registre na aba Calcular.'));
+}
+['de','ate','fcli'].forEach(i=>$(i).addEventListener('change',relatorio));
+$('tudo').onclick=()=>{$('de').value='';$('ate').value='';$('fcli').value='';relatorio()};
+function aba(rel){
+  $('telaCalc').hidden=rel;$('telaRel').hidden=!rel;
+  $('abaCalc').setAttribute('aria-pressed',!rel);$('abaRel').setAttribute('aria-pressed',rel);
+  if(rel)relatorio();scrollTo(0,0);
+}
+$('abaCalc').onclick=()=>aba(false);$('abaRel').onclick=()=>aba(true);
+$('de').value=hoje().slice(0,8)+'01';$('ate').value=hoje();
+/* cópia de segurança: só no site próprio, onde o download funciona */
+$('boxBkp').hidden=!(location.protocol==='file:'||location.hostname.endsWith('github.io'));
+$('bkp').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({clientes,fones,corridas,destinos,meus:JSON.parse(localStorage.getItem('meus')||'{}')})],{type:'application/json'}));
+  a.download='calculadora-copia-'+hoje()+'.json';a.click();
+  $('bmsg').textContent='Cópia enviada para a pasta Downloads.';
+  try{localStorage.setItem('ultbkp',hoje())}catch(e){}
+  mostraBkp();
+};
+$('rest').onchange=async()=>{
+  const f=$('rest').files[0];if(!f)return;
+  try{
+    const d=JSON.parse(await f.text());
+    if(!Array.isArray(d.corridas))throw 0;
+    d.corridas.filter(c=>c&&c.id&&c.cliente&&typeof c.valor==='number'&&typeof c.km==='number'&&!corridas.some(x=>x.id===c.id)).forEach(c=>corridas.push(c));
+    (d.clientes||[]).filter(c=>typeof c==='string').forEach(addCliente);
+    fones=Object.assign({},d.fones,fones);grava('fones',fones);
+    (d.destinos||[]).filter(x=>x&&x.nome&&!destinos.some(y=>chave(y.nome)===chave(x.nome))).forEach(x=>destinos.push(x));
+    if(d.meus){meus.forEach(i=>{if(d.meus[i]!==undefined)$(i).value=fmt(i,Number(d.meus[i])||0)});$('volta').checked=d.meus.volta!==false;$(d.meus.alcool?'usaA':'usaG').checked=true;calc()}
+    grava('corridas',corridas);salvaDestinos();lista();listaClientes();relatorio();
+    $('bmsg').textContent='Cópia restaurada.';
+  }catch(e){$('bmsg').textContent='Este arquivo não é uma cópia da calculadora.'}
+  $('rest').value='';
+};
+function mostraBkp(){let d='';try{d=localStorage.getItem('ultbkp')||''}catch(e){}$('ultbkp').textContent=d?'Última cópia: '+dia(d)+'.':'Você ainda não fez nenhuma cópia.'}
+mostraBkp();listaClientes();info();mostraDif();
 </script>
 </html>

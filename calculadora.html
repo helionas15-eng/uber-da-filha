@@ -44,7 +44,7 @@ button{width:100%;margin-top:16px;padding:14px;font-size:1.05rem;font-weight:700
 .abas{display:flex;gap:6px;margin-bottom:10px}
 .abas button{flex:1;margin:0;padding:7px;font-size:.9rem;background:transparent;color:var(--fg);border:2px solid var(--line)}
 .abas button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
-#meuzap,#cfone{box-sizing:border-box;width:100%;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:700 1rem system-ui,sans-serif;background:#fff;color:#111}
+#cfone,#meuzap{box-sizing:border-box;width:100%;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:700 1rem system-ui,sans-serif;background:#fff;color:#111}
 input[type=date],input[type=time]{box-sizing:border-box;width:100%;min-width:0;font:700 .95rem system-ui,sans-serif;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#111;min-height:34px}
 button.mini{min-height:34px}
 #registrar,#tudo,#bkp,#repetir{margin-top:8px}
@@ -54,11 +54,11 @@ button.mini{min-height:34px}
 .item button{width:auto;margin:4px 6px 0 0;padding:3px 9px;font-size:.75rem;background:transparent;color:var(--fg);border:1px solid var(--line)}
 .envio{margin-top:12px;align-items:stretch}
 .envio a,.envio button{flex:1;width:auto;margin:0;padding:9px;border-radius:8px;border:2px solid var(--line);font:700 .9rem system-ui,sans-serif;text-align:center;text-decoration:none}
-.envio a{background:var(--fg);color:var(--bg)}
 .envio button{background:transparent;color:var(--fg)}
+.envio #zap{background:var(--fg);color:var(--bg)}
 </style>
 <main>
-<h1>🚕 Calculadora de corrida <small style="display:inline;font-size:.8rem">v1.1.2</small></h1>
+<h1>🚕 Calculadora de corrida <small style="display:inline;font-size:.8rem">v1.1.5</small></h1>
 <nav class="abas"><button type="button" id="abaCalc" aria-pressed="true">🧮 Calcular</button><button type="button" id="abaRel" aria-pressed="false">📋 Relatório</button></nav>
 <div id="telaCalc">
 <div class="taximetro" aria-live="polite">Cobrar nesta corrida<strong id="total">R$ 0,00</strong><span id="resumo"></span></div>
@@ -117,7 +117,7 @@ button.mini{min-height:34px}
 <label for="meuzap">O MEU WhatsApp, com DDD</label><input type="text" id="meuzap" inputmode="tel" autocomplete="off" placeholder="Para onde volta o SIM ou NÃO">
 <p id="zapok"></p>
 </fieldset>
-<div class="linha envio"><a id="zap" rel="noopener" href="https://wa.me/">📲 Enviar no zap</a><button id="copiar" type="button">📄 Copiar mensagem</button></div>
+<div class="linha envio"><button id="zap" type="button">💬 Enviar no WhatsApp</button><button id="copiar" type="button">📄 Copiar mensagem</button></div>
 <p id="msg" role="status"></p>
 </div>
 <div id="telaRel" hidden>
@@ -267,13 +267,13 @@ $('registrar').onclick=()=>{
 function zapNum(t){let z=t.replace(/\D/g,'').replace(/^0+/,'');if(z.length===10||z.length===11)z='55'+z;return z.length===12||z.length===13?z:''}
 let fones={};try{fones=JSON.parse(localStorage.getItem('fones')||'{}')||{}}catch(e){}
 function guardaFone(){const c=$('cnome').value.trim(),t=$('cfone').value.trim();if(c&&t){fones[chave(c)]=t;grava('fones',fones)}}
-function avisaZap(){const t=$('meuzap').value.trim();$('zapok').textContent=!t?'Sem o seu número, a mensagem vai sem os links.':zapNum(t)?'✔ Links SIM e NÃO ligados.':'Número incompleto. Digite o DDD e o número.'}
 function respostas(d,v){
   const z=zapNum($('meuzap').value);
   if(!z)return ' Posso confirmar? Responda SIM ou NÃO.';
   const link=t=>'https://wa.me/'+z+'?text='+encodeURIComponent(t+(d?' para '+d:'')+', '+br(v)+'.');
   return ' Posso confirmar? Toque em uma opção e depois em enviar:\n\n✅ SIM\n'+link('SIM, confirmo a corrida')+'\n\n❌ NÃO\n'+link('NÃO vou querer a corrida')+'\n\n';
 }
+function avisaZap(){const t=$('meuzap').value.trim();$('zapok').textContent=!t?'Vazio: a mensagem vai sem os links.':zapNum(t)?'✔ Links SIM e NÃO ligados.':'Número incompleto. Digite o DDD e o número.'}
 try{$('meuzap').value=localStorage.getItem('meuzap')||''}catch(e){}
 $('meuzap').addEventListener('input',()=>{try{localStorage.setItem('meuzap',$('meuzap').value)}catch(e){}avisaZap()});
 avisaZap();
@@ -281,13 +281,12 @@ function mensagem(){
   const d=$('nome').value.trim(),c=$('cnome').value.trim(),u=c?doCliente().find(x=>chave(x.destino)===chave(d)):null,v=n('cobrado')||total;
   return 'Olá'+(c?', '+c:'')+'! Sua corrida'+(d?' para '+d:'')+' foi calculada e vai ficar em '+br(v)+'.'+(u&&v-u.valor>=.01?' Houve um reajuste: da última vez foi '+br(u.valor)+'.':'')+respostas(d,v)+' Obrigado pela preferência!';
 }
-const noCelular=/Android|iPhone|iPad/i.test(navigator.userAgent)&&(location.protocol==='file:'||location.hostname.endsWith('github.io'));
 $('zap').onclick=()=>{
   guardaFone();
-  const t=mensagem(),z=zapNum($('cfone').value);
-  try{navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}
-  $('zap').href=noCelular?'whatsapp://send?'+(z?'phone='+z+'&':'')+'text='+encodeURIComponent(t):'https://wa.me/'+z+'?text='+encodeURIComponent(t);
-  $('msg').textContent='Se a conversa abrir vazia, segure o dedo no campo de escrever e toque em Colar.';
+  const z=zapNum($('cfone').value);
+  if(!z){$('msg').textContent='Coloque o WhatsApp do cliente, com DDD, na moldura Cliente.';$('cfone').focus();return}
+  $('msg').textContent='';
+  window.open('https://wa.me/'+z+'?text='+encodeURIComponent(mensagem()),'_blank');
 };
 $('copiar').onclick=()=>{
   const t=mensagem(),falha=()=>$('msg').textContent='Não deu para copiar. Selecione e copie: '+t;

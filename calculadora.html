@@ -60,10 +60,18 @@ button.mini{min-height:34px}
 .envio.resp{margin-top:4px}
 .envio.resp button{font-size:.8rem;padding:7px}
 #gmaps,#waze{margin-top:4px}
+.item .acoes{align-items:center;margin-top:4px}
+.item .acoes span{display:flex;gap:4px}
+.item .acoes span button{margin:0;min-width:34px;min-height:30px;padding:2px 6px}
+.item label{margin-top:6px}
+.item div.ed{display:block}
+.item input[type=text]{font-size:1rem;padding:6px 8px;border-width:1px}
+.item .acoes .mini{margin:6px 0 0;border:2px solid var(--line);background:var(--fg);color:var(--bg);font-size:.85rem;padding:6px 14px}
+.item .acoes .mini.claro{background:transparent;color:var(--fg)}
 </style>
 <main>
-<h1>🚕 Calculadora de corrida <small style="display:inline;font-size:.8rem">v1.1.8</small></h1>
-<nav class="abas"><button type="button" id="abaCalc" aria-pressed="true">🧮 Calcular</button><button type="button" id="abaRel" aria-pressed="false">📋 Relatório</button></nav>
+<h1>🚕 Calculadora de corrida <small style="display:inline;font-size:.8rem">v1.1.9</small></h1>
+<nav class="abas"><button type="button" id="abaCalc" aria-pressed="true">🧮 Calcular</button><button type="button" id="abaRel" aria-pressed="false">📋 Corridas</button></nav>
 <div id="telaCalc">
 <div class="taximetro" aria-live="polite">Cobrar nesta corrida<strong id="total">R$ 0,00</strong><span id="resumo"></span></div>
 
@@ -135,13 +143,13 @@ button.mini{min-height:34px}
 </fieldset>
 <fieldset><legend>Resumo</legend><dl id="totais"></dl></fieldset>
 <fieldset id="boxCli"><legend>Por cliente</legend><dl id="porCli"></dl></fieldset>
-<fieldset><legend>Corridas</legend><div id="corridas"></div></fieldset>
 <fieldset id="boxBkp" hidden><legend>Cópia de segurança</legend>
 <p id="ultbkp"></p>
 <button id="bkp" type="button" class="mini">⬇ Baixar cópia</button>
 <label for="rest">Restaurar uma cópia</label><input type="file" id="rest" accept=".json,application/json">
 <p id="bmsg" role="status"></p>
 </fieldset>
+<fieldset><legend>Corridas</legend><p>➕ nova igual · ✏️ alterar · 🗑 excluir</p><div id="corridas"></div><button id="mais" type="button" class="mini claro" hidden>Mostrar mais</button></fieldset>
 </div>
 </main>
 <script>
@@ -324,20 +332,57 @@ function relatorio(){
   const g={};l.forEach(c=>(g[c.cliente]=g[c.cliente]||[]).push(c));
   $('boxCli').hidden=!!cli||!l.length;
   $('porCli').replaceChildren(...Object.keys(g).sort((a,b)=>a.localeCompare(b,'pt-BR')).map(k=>linhaDl(k+' ('+g[k].length+')',br(soma(g[k],'valor')))));
-  $('corridas').replaceChildren(...l.map(c=>{
-    const i=el('div');i.className='item';
-    const a=el('div');a.append(el('b',c.cliente),el('b',br(c.valor)));
-    const b=el('div',dia(c.data)+' '+c.hora+' · '+(c.destino||'sem destino')+' · '+num(c.km)+' km');
-    const pg=el('button',c.pago?'✔ Pago':'⏳ A receber');pg.type='button';
-    pg.onclick=()=>{c.pago=!c.pago;grava('corridas',corridas);relatorio()};
-    const ap=el('button','🗑 Apagar');ap.type='button';let armado=false;
-    ap.onclick=()=>{if(!armado){armado=true;ap.textContent='Toque de novo';return}corridas=corridas.filter(x=>x!==c);grava('corridas',corridas);relatorio();info()};
-    i.append(a,b);
-    if(typeof c.calculado==='number')i.append(el('div','Calculado '+br(c.calculado)+' · '+textoDif(c.valor,c.calculado)));
-    i.append(pg,ap);return i;
-  }));
+  $('corridas').replaceChildren(...l.slice(0,mostrar).map(c=>c.id===editando?formEdicao(c):itemCorrida(c)));
+  $('mais').hidden=l.length<=mostrar;
   if(!l.length)$('corridas').append(el('p',corridas.length?'Nenhuma corrida neste filtro.':'Nenhuma corrida registrada ainda. Registre na aba Calcular.'));
 }
+let mostrar=15,editando=null;
+const icone=(t,rotulo,f)=>{const b=el('button',t);b.type='button';b.title=rotulo;b.setAttribute('aria-label',rotulo);b.onclick=f;return b};
+function itemCorrida(c){
+  const i=el('div');i.className='item';
+  const a=el('div');a.append(el('b',c.cliente),el('b',br(c.valor)));
+  i.append(a,el('div',dia(c.data)+' '+c.hora+' · '+(c.destino||'sem destino')+' · '+num(c.km)+' km'));
+  const situ=(c.pago?'✔ Pago':'⏳ A receber')+(typeof c.calculado==='number'&&cent(c.valor-c.calculado)?' · '+textoDif(c.valor,c.calculado):'');
+  const rodape=el('div');rodape.className='acoes';
+  const botoes=el('span');let armado=false;
+  const apagar=icone('🗑','Excluir',()=>{
+    if(!armado){armado=true;apagar.textContent='Excluir?';return}
+    corridas=corridas.filter(x=>x!==c);grava('corridas',corridas);relatorio();info();
+  });
+  botoes.append(icone('➕','Nova corrida igual',()=>novaIgual(c)),icone('✏️','Alterar',()=>{editando=c.id;relatorio()}),apagar);
+  rodape.append(el('small',situ),botoes);i.append(rodape);return i;
+}
+function novaIgual(c){
+  $('cnome').value=c.cliente;listaClientes(c.cliente);$('cfone').value=fones[chave(c.cliente)]||'';
+  lista(destinos.some(d=>d.nome===c.destino)?c.destino:'');
+  $('nome').value=c.destino;$('km').value=fmt('km',c.ida);$('busca').value=fmt('busca',c.busca||0);
+  $('volta').checked=c.volta;$('min').value=c.min?fmt('min',c.min):'';
+  $('data').value=hoje();$('saida').value='';$('cobrado').value='';$('pago').checked=true;
+  calc();aba(false);
+  $('regmsg').textContent='Nova corrida de '+c.cliente+' carregada com a data de hoje. Confira e toque em Registrar.';
+  $('registrar').scrollIntoView({block:'center'});
+}
+function formEdicao(c){
+  const f=el('div');f.className='item';
+  const campo=(rot,tipo,valor)=>{const d=el('div'),lb=el('label',rot),x=el('input');d.className='ed';x.type=tipo;x.id='ed'+rot.replace(/\W/g,'');lb.htmlFor=x.id;x.value=valor;d.append(lb,x);f.append(d);return x};
+  const mil=(x,casas)=>{x.inputMode='numeric';x.addEventListener('input',()=>{const s=x.value.replace(/\D/g,'').slice(0,9);x.value=s?(Number(s)/10**casas).toLocaleString('pt-BR',{minimumFractionDigits:casas,maximumFractionDigits:casas}):''})};
+  const ler1=x=>Number(x.value.replace(/\./g,'').replace(',','.'))||0;
+  const nome=campo('Cliente','text',c.cliente),destino=campo('Destino','text',c.destino),data=campo('Data','date',c.data),hora=campo('Saída','time',c.hora);
+  const km=campo('Km da ida','text',fmt('km',c.ida)),valor=campo('Valor (R$)','text',fmt('hora',c.valor));mil(km,1);mil(valor,2);
+  const lp=el('label');lp.className='check';const pg=el('input');pg.type='checkbox';pg.id='edpago';pg.checked=c.pago;lp.append(pg,'Pago');f.append(lp);
+  const aviso=el('p'),linha=el('div');linha.className='acoes';
+  const ok=el('button','💾 Salvar');ok.type='button';ok.className='mini';
+  ok.onclick=()=>{
+    if(!nome.value.trim()||!ler1(km)||!ler1(valor)||!data.value){aviso.textContent='Preencha cliente, data, km e valor.';return}
+    c.cliente=addCliente(nome.value.trim());c.destino=destino.value.trim();c.data=data.value;c.hora=hora.value||c.hora;
+    if(ler1(km)!==c.ida){c.ida=ler1(km);c.km=(c.ida+(c.busca||0))*(c.volta?2:1)}
+    c.valor=ler1(valor);c.pago=pg.checked;
+    grava('corridas',corridas);editando=null;listaClientes($('cliente').value);relatorio();info();
+  };
+  const nao=el('button','Cancelar');nao.type='button';nao.className='mini claro';nao.onclick=()=>{editando=null;relatorio()};
+  linha.append(ok,nao);f.append(linha,aviso);return f;
+}
+$('mais').onclick=()=>{mostrar+=15;relatorio()};
 ['de','ate','fcli'].forEach(i=>$(i).addEventListener('change',relatorio));
 $('tudo').onclick=()=>{$('de').value='';$('ate').value='';$('fcli').value='';relatorio()};
 function aba(rel){
@@ -346,12 +391,11 @@ function aba(rel){
   if(rel)relatorio();scrollTo(0,0);
 }
 $('abaCalc').onclick=()=>aba(false);$('abaRel').onclick=()=>aba(true);
-$('de').value=hoje().slice(0,8)+'01';$('ate').value=hoje();
 /* cópia de segurança: só no site próprio, onde o download funciona */
 $('boxBkp').hidden=!(location.protocol==='file:'||location.hostname.endsWith('github.io'));
 $('bkp').onclick=()=>{
   const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([JSON.stringify({clientes,fones,corridas,destinos,meus:JSON.parse(localStorage.getItem('meus')||'{}')})],{type:'application/json'}));
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({meuzap:$('meuzap').value,clientes,fones,corridas,destinos,meus:JSON.parse(localStorage.getItem('meus')||'{}')})],{type:'application/json'}));
   a.download='calculadora-copia-'+hoje()+'.json';a.click();
   $('bmsg').textContent='Cópia enviada para a pasta Downloads.';
   try{localStorage.setItem('ultbkp',hoje())}catch(e){}
@@ -366,6 +410,7 @@ $('rest').onchange=async()=>{
     (d.clientes||[]).filter(c=>typeof c==='string').forEach(addCliente);
     fones=Object.assign({},d.fones,fones);grava('fones',fones);
     (d.destinos||[]).filter(x=>x&&x.nome&&!destinos.some(y=>chave(y.nome)===chave(x.nome))).forEach(x=>destinos.push(x));
+    if(typeof d.meuzap==='string'&&d.meuzap&&!$('meuzap').value){$('meuzap').value=d.meuzap;$('meuzap').dispatchEvent(new Event('input'))}
     if(d.meus){meus.forEach(i=>{if(d.meus[i]!==undefined)$(i).value=fmt(i,Number(d.meus[i])||0)});$('volta').checked=d.meus.volta!==false;$(d.meus.alcool?'usaA':'usaG').checked=true;calc()}
     grava('corridas',corridas);salvaDestinos();lista();listaClientes();relatorio();
     $('bmsg').textContent='Cópia restaurada.';

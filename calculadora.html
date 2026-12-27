@@ -18,7 +18,7 @@ h2{font-size:1.05rem;margin:24px 0 8px;border-bottom:3px solid var(--line)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
 label{display:block;font-weight:700;margin-top:12px}
 small{display:block;font-weight:400}
-input[type=number]{box-sizing:border-box;width:100%;font:700 1.3rem ui-monospace,monospace;padding:10px;border:2px solid var(--line);border-radius:8px;background:#fff;color:#111}
+input[type=text]{box-sizing:border-box;width:100%;font:700 1.3rem ui-monospace,monospace;padding:10px;border:2px solid var(--line);border-radius:8px;background:#fff;color:#111}
 .check{display:flex;gap:10px;align-items:center}
 .check input{width:24px;height:24px;accent-color:#111}
 dl{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:8px 14px;margin:0}
@@ -31,20 +31,21 @@ button{width:100%;margin-top:16px;padding:14px;font-size:1.05rem;font-weight:700
 <div class="taximetro" aria-live="polite">Cobrar nesta corrida<strong id="total">R$ 0,00</strong><span id="resumo"></span></div>
 
 <h2>Esta corrida</h2>
-<label for="km">Distância da corrida (km)<small>Só a ida, da origem ao destino</small></label><input type="number" id="km" inputmode="decimal" min="0" step="any" value="15">
-<label for="busca">Distância até buscar o passageiro (km)</label><input type="number" id="busca" inputmode="decimal" min="0" step="any" value="0">
+<p>Digite só os números. A vírgula entra sozinha.</p>
+<label for="km">Distância da corrida (km)<small>Só a ida, da origem ao destino</small></label><input type="text" id="km" inputmode="numeric" autocomplete="off" data-d="1" value="15,0">
+<label for="busca">Distância até buscar o passageiro (km)</label><input type="text" id="busca" inputmode="numeric" autocomplete="off" data-d="1" value="0,0">
 <label class="check"><input type="checkbox" id="volta" checked>Cobrar a volta (dobra km e tempo)</label>
-<label for="min">Tempo da ida (minutos)</label><input type="number" id="min" inputmode="numeric" min="0" step="any" value="30">
+<label for="min">Tempo da ida (minutos)</label><input type="text" id="min" inputmode="numeric" autocomplete="off" data-d="0" value="30">
 
 <h2>Meus valores</h2>
-<label for="litro">Preço do litro (R$)</label><input type="number" id="litro" inputmode="decimal" min="0" step="any" value="6">
-<label for="consumo">Km por litro</label><input type="number" id="consumo" inputmode="decimal" min="0" step="any" value="12">
-<label for="manut">Manutenção por mês (R$)<small>Óleo, pneus, revisão, lavagem</small></label><input type="number" id="manut" inputmode="decimal" min="0" step="any" value="200">
-<label for="fixos">Seguro, IPVA e depreciação por mês (R$)<small>Opcional</small></label><input type="number" id="fixos" inputmode="decimal" min="0" step="any" value="0">
-<label for="kmmes">Km rodados por mês</label><input type="number" id="kmmes" inputmode="numeric" min="0" step="any" value="1500">
-<label for="hora">Valor da sua hora (R$)</label><input type="number" id="hora" inputmode="decimal" min="0" step="any" value="40">
-<label for="margem">Margem sobre o km (%)</label><input type="number" id="margem" inputmode="decimal" min="0" step="any" value="20">
-<label for="minimo">Valor mínimo da corrida (R$)<small>Deixe 0 para não usar</small></label><input type="number" id="minimo" inputmode="decimal" min="0" step="any" value="0">
+<label for="litro">Preço do litro (R$)</label><input type="text" id="litro" inputmode="numeric" autocomplete="off" data-d="2" value="6,00">
+<label for="consumo">Km por litro</label><input type="text" id="consumo" inputmode="numeric" autocomplete="off" data-d="1" value="12,0">
+<label for="manut">Manutenção por mês (R$)<small>Óleo, pneus, revisão, lavagem</small></label><input type="text" id="manut" inputmode="numeric" autocomplete="off" data-d="2" value="200,00">
+<label for="fixos">Seguro, IPVA e depreciação por mês (R$)<small>Opcional</small></label><input type="text" id="fixos" inputmode="numeric" autocomplete="off" data-d="2" value="0,00">
+<label for="kmmes">Km rodados por mês</label><input type="text" id="kmmes" inputmode="numeric" autocomplete="off" data-d="0" value="1500">
+<label for="hora">Valor da sua hora (R$)</label><input type="text" id="hora" inputmode="numeric" autocomplete="off" data-d="2" value="40,00">
+<label for="margem">Margem sobre o km (%)</label><input type="text" id="margem" inputmode="numeric" autocomplete="off" data-d="0" value="20">
+<label for="minimo">Valor mínimo da corrida (R$)<small>Deixe 0 para não usar</small></label><input type="text" id="minimo" inputmode="numeric" autocomplete="off" data-d="2" value="0,00">
 
 <h2>Como deu esse valor</h2>
 <dl>
@@ -61,10 +62,12 @@ button{width:100%;margin-top:16px;padding:14px;font-size:1.05rem;font-weight:700
 <script>
 const ids=['km','busca','min','litro','consumo','manut','fixos','kmmes','hora','margem','minimo'],meus=ids.slice(3);
 const $=i=>document.getElementById(i);
-const n=i=>Math.max(0,parseFloat($(i).value)||0);
+const n=i=>Number($(i).value.replace(/\./g,'').replace(',','.'))||0;
+const fmt=(i,v)=>{const d=+$(i).dataset.d;return v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})};
+const mascara=e=>{const x=e.target.value.replace(/\D/g,'').slice(0,9);e.target.value=x?fmt(e.target.id,Number(x)/10**+e.target.dataset.d):''};
 const br=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 let total=0;
-try{const s=JSON.parse(localStorage.getItem('meus')||'{}');meus.forEach(i=>{if(s[i]!==undefined)$(i).value=s[i]});if(s.volta!==undefined)$('volta').checked=s.volta}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('meus')||'{}');meus.forEach(i=>{if(s[i]!==undefined&&s[i]!=='')$(i).value=fmt(i,Number(s[i])||0)});if(s.volta!==undefined)$('volta').checked=s.volta}catch(e){}
 function calc(){
   const div=(a,b)=>b>0?a/b:0,f=$('volta').checked?2:1;
   const comb=div(n('litro'),n('consumo')),man=div(n('manut'),n('kmmes')),fix=div(n('fixos'),n('kmmes'));
@@ -75,8 +78,9 @@ function calc(){
   $('total').textContent=br(total);
   $('resumo').textContent=kmT.toLocaleString('pt-BR')+' km e '+Math.round(minT)+' min'+(total>vkm+vt?' (valor mínimo)':'')+(n('consumo')?'':' · informe o km por litro');
   [['comb',comb],['man',man],['fix',fix],['pkm',pkm],['vkm',vkm],['vt',vt]].forEach(([i,v])=>$(i).textContent=br(v));
-  try{const s={volta:$('volta').checked};meus.forEach(i=>s[i]=$(i).value);localStorage.setItem('meus',JSON.stringify(s))}catch(e){}
+  try{const s={volta:$('volta').checked};meus.forEach(i=>s[i]=n(i));localStorage.setItem('meus',JSON.stringify(s))}catch(e){}
 }
+ids.forEach(i=>{$(i).addEventListener('input',mascara);$(i).addEventListener('focus',e=>e.target.select())});
 document.addEventListener('input',()=>{$('msg').textContent='';calc()});
 $('copiar').onclick=()=>{
   const t='O valor da sua corrida fica em '+br(total)+'.';
